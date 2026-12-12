@@ -354,7 +354,8 @@ const ix=o=>$('ix').classList.toggle('on',o);$('ixB').onclick=()=>ix(true);$('ix
 
 
 /* ── 動画（YouTube） */
-const YT={david:{id:'nTdL6V_3Zjg',t:'ダビデ ― 羊飼いから王へ',d:'羊飼いの少年が、巨人ゴリアテに立ち向かい、イスラエルの王になるまでを映像でたどります。'}};
+const YT={david:{id:'nTdL6V_3Zjg',t:'ダビデ ― 羊飼いから王へ',d:'羊飼いの少年が、巨人ゴリアテに立ち向かい、イスラエルの王になるまでを映像でたどります。'},
+ moses:{id:'6pjjjLm1MgA',t:'モーセの生涯 ― 奴隷の国から約束の地へ',d:'ナイル川に流された赤ちゃんが、民を率いてエジプトを脱出し、約束の地を目前にするまでの生涯を映像でたどります。'}};
 const ytSrc=id=>`https://www.youtube-nocookie.com/embed/${YT[id].id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
 document.addEventListener('click',e=>{
  const f=e.target.closest('[data-yt]');if(f){const id=f.dataset.yt;try{VO.au.pause()}catch(_){};f.outerHTML=`<iframe src="${ytSrc(id)}" title="${YT[id].t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;return}
