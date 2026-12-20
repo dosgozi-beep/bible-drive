@@ -69,7 +69,7 @@ img{display:block;max-width:100%;height:auto}
 .kvt .go:hover{transform:translateY(-2px)}
 .kvt .go svg{width:18px;height:18px}
 .kvt>*{animation:paperin 1s cubic-bezier(.2,.9,.25,1) both}
-.kvt .pre{animation-delay:.1s}.kvt h1{animation-delay:.25s}.kvt .sub{animation-delay:.5s}.kvt .lead{animation-delay:.7s}.kvt .go{animation-delay:.9s}
+.kvt .pre{animation-delay:.1s}.kvt h1{animation-delay:.25s}.kvt .sub{animation-delay:.5s}.kvt .lead{animation-delay:.7s}.kvt .btns{animation-delay:.9s}
 @keyframes paperin{from{opacity:0;transform:translateY(18px) rotate(-1.5deg)}}
 .kvpic{animation:kvrise 1.6s cubic-bezier(.2,.9,.25,1) both}
 @keyframes kvrise{from{opacity:0;transform:translate(-50%,6%)}}
@@ -221,13 +221,49 @@ footer p{max-width:760px;margin:10px auto 0;line-height:1.95;color:#d8c6a2}
 .rv.on{opacity:1;transform:none}
 .totop{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;width:50px;height:50px;border-radius:50%;background:var(--card);border:1.5px solid var(--ink);display:grid;place-items:center;text-decoration:none;font-size:20px;opacity:0;pointer-events:none;transition:opacity .3s}
 .totop.on{opacity:1;pointer-events:auto}
+/* ── 音声ツアー ── */
+.kvt .btns{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 16px;margin-top:18px;animation-delay:.9s}
+.kvt .btns .go{margin-top:0}
+.tourbtn{display:inline-flex;align-items:stretch;padding:0;border:0;background:none;cursor:pointer;font-family:inherit;color:var(--ink);filter:drop-shadow(0 8px 14px #5a3a1a40);transition:transform .25s}
+.tourbtn:hover{transform:translateY(-2px) rotate(-1deg)}
+.tourbtn .st{position:relative;display:grid;place-items:center;width:52px;background:radial-gradient(circle at 50% 60%,#ffd36b,#ef8a2a 60%,#c4553a);color:#fff7ea;border-radius:8px 0 0 8px;-webkit-mask:radial-gradient(circle 4px at 100% 8px,#0000 98%,#000) 0 0/100% 16px;mask:radial-gradient(circle 4px at 100% 8px,#0000 98%,#000) 0 0/100% 16px}
+.tourbtn .st svg{width:22px;height:22px}
+.tourbtn .st::after{content:"";position:absolute;inset:8px;border-radius:50%;box-shadow:0 0 0 0 #ffd36baa;animation:tpulse 2.4s ease-out infinite}
+@keyframes tpulse{to{box-shadow:0 0 0 14px #ffd36b00}}
+.tourbtn .bd{display:flex;flex-direction:column;justify-content:center;padding:7px 18px 7px 14px;background:var(--grain),#fbf5e6;border:1.5px solid var(--ink);border-left:2px dashed var(--ink);border-radius:0 8px 8px 0;text-align:left;line-height:1.35}
+.tourbtn .bd b{font-size:15px;letter-spacing:.1em}
+.tourbtn .bd small{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:13px;letter-spacing:.06em;color:var(--sub)}
+#hd nav a.navtour{color:var(--ver);font-weight:700}
+#tourbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:85;display:flex;align-items:stretch;width:min(560px,calc(100vw - 20px));filter:drop-shadow(0 12px 22px #3b2a1e66);animation:tkin .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes tkin{from{opacity:0;transform:translate(-50%,40px)}}
+#tourbar .stub{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:78px;padding:8px 0;background:radial-gradient(circle at 50% 30%,#e9773a,#c4553a 70%);color:#fff7ea;border-radius:8px 0 0 8px;-webkit-mask:radial-gradient(circle 5px at 100% 9px,#0000 98%,#000) 0 0/100% 18px;mask:radial-gradient(circle 5px at 100% 9px,#0000 98%,#000) 0 0/100% 18px}
+#tourbar .stub small{font-family:"Cormorant Garamond",serif;font-size:10.5px;letter-spacing:.1em;opacity:.9;white-space:nowrap}
+#tourbar .stub b{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:30px;line-height:1}
+#tourbar .main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:9px 10px 9px 14px;background:var(--grain),#fbf5e6;border:1.5px solid var(--ink);border-left:2px dashed var(--ink);border-radius:0 8px 8px 0}
+#tourbar .tp{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:#fbf5e6;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 0 0 3px #fbf5e6,0 0 0 4px #3b2a1e55}
+#tourbar .tp svg{width:18px;height:18px}
+#tourbar .tt{flex:1;min-width:0;line-height:1.35}
+#tourbar .tt small{display:block;font-size:11px;letter-spacing:.12em;color:var(--ver);white-space:nowrap;font-weight:700}
+#tourbar .tt b{display:block;font-size:15.5px;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tourbar .tb{position:relative;height:14px;margin-top:4px;cursor:pointer}
+#tourbar .tb::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:repeating-linear-gradient(90deg,var(--ver) 0 8px,transparent 8px 14px);opacity:.45}
+#tourbar .tb i{position:absolute;left:0;top:5px;height:4px;width:0;border-radius:2px;background:linear-gradient(90deg,#ef8a2a,#c4553a)}
+#tourbar .tb em{position:absolute;top:-1px;left:0;width:12px;height:16px;margin-left:-6px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 70%,#fffbe6 0,#ffd36b 45%,#ef8a2a 80%);box-shadow:0 0 10px 3px #ffd36b99}
+#tourbar .sp{flex:none;align-self:center;min-width:46px;height:30px;padding:0 8px;border:1.5px solid var(--ink);border-radius:999px;background:#fbf5e6;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit}#tourbar .sp.on{background:var(--ver);border-color:var(--ver);color:#fff7ea}
+#tourbar .tx{flex:none;border:0;background:none;font-size:22px;cursor:pointer;color:var(--sub);padding:4px 6px;align-self:center}
+body.touring .totop{display:none}
+.pc.tourhl{filter:none;transform:translateY(-4px) rotate(0);box-shadow:0 0 0 3px #ef8a2a,0 0 0 9px #ffd36b44,0 30px 50px -28px #5a3a1a}
+.era.tourhl .medal{transform:scale(1.07);box-shadow:0 0 0 6px var(--paper),0 0 0 9px #ef8a2a,0 0 40px 10px #ffd36b88}
+.youfig.tourhl,.lastv.tourhl{filter:drop-shadow(0 0 22px #ffd36b)}
+@media(max-width:860px){#tourbar .stub{width:60px}#tourbar .stub small{font-size:9px;letter-spacing:.04em}#tourbar .stub b{font-size:24px}#tourbar .tt b{font-size:14px;letter-spacing:.02em}#tourbar .tp{width:40px;height:40px}#tourbar .main{gap:8px;padding:8px 6px 8px 10px}#tourbar .sp{min-width:40px;padding:0 6px}#tourbar .tx{padding:4px 2px}}
 /* ── スマホ ── */
 @media(max-width:860px){
  :root{--hd:54px}
  #hd{padding:0 14px;gap:10px}
  #hd .ttl{display:none}
  #hd nav a{padding:6px 8px;font-size:12px}
- #hd nav a:not(.you):not(.rl){display:none}
+ #hd nav a:not(.you):not(.rl):not(.navtour){display:none}
+ #hd nav a.rl{display:none}
  #kv{height:auto;min-height:100svh;display:flex;flex-direction:column}
  .kvt{position:relative;left:auto;top:auto;transform:none;width:auto;padding:calc(var(--hd) + 28px) 20px 0}
  .kvt h1{font-size:clamp(36px,11vw,52px)}
@@ -269,7 +305,7 @@ footer p{max-width:760px;margin:10px auto 0;line-height:1.95;color:#d8c6a2}
  <a class="back" href="../" aria-label="バイブルドライブのトップへ"><b>Bible Drive</b><span>特別版</span></a>
  <span class="ttl">ボランティアで見る聖書</span>
  <nav>
-  <a href="#intro">はじめに</a><a class="rl" href="#relay">リレー</a><a href="#history">年表</a><a class="you" href="#you">あなたの番</a>
+  <a href="#intro">はじめに</a><a class="rl" href="#relay">リレー</a><a href="#history">年表</a><a class="navtour" href="#tour" data-tour>音声ツアー</a><a class="you" href="#you">あなたの番</a>
  </nav>
 </header>
 <main>
@@ -279,7 +315,8 @@ footer p{max-width:760px;margin:10px auto 0;line-height:1.95;color:#d8c6a2}
   <h1><span>ボランティアで</span><span>見る<span class="r">聖書</span></span></h1>
   <div class="sub">手と手のリレー<span class="en">A Relay of Open Hands</span></div>
   <p class="lead"><span class="nb">落ち穂を残した畑の持ち主から、</span><span class="nb">戦場の看護師、</span><span class="nb">明治の孤児院、</span><span class="nb">そして今のボランティアまで。</span><br><span class="nb">2000年のあいだ、</span><span class="nb">ひとつの灯りが</span><span class="nb">手から手へわたされてきました。</span></p>
-  <a class="go" href="#relay">リレーをたどる<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  <div class="btns"><button class="tourbtn" data-tour type="button"><span class="st"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="bd"><b>音声ツアーで聞く（約7分）</b><small>Audio Tour · 案内人と灯りをたどる</small></span></button>
+  <a class="go" href="#relay">リレーをたどる<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
  </div>
  <div class="kvpic" aria-hidden="true">
   <img src="img/kv.webp" alt="" width="1536" height="1024" fetchpriority="high">
@@ -354,6 +391,7 @@ footer p{max-width:760px;margin:10px auto 0;line-height:1.95;color:#d8c6a2}
 <script>window.VL_HASCH=['c1','c2','c3','c4','c5','c6'];</script>
 <script src="data.js?v=1"></script>
 <script src="detail.js?v=1"></script>
+<script src="tour.js?v=1"></script>
 <script>
 (function(){
 var E=window.VL_ERAS,P=window.VL_PEOPLE,D=window.VL_DETAIL,H=window.VL_HISTORY,byId={};P.forEach(function(p){byId[p.id]=p});
@@ -412,6 +450,46 @@ document.getElementById('take').onclick=function(){var you=document.getElementBy
  if(RM){you.classList.add('got');return}
  var f=document.createElement('div');f.className='fly';document.body.appendChild(f);
  var sx=innerWidth/2,sy=-40;f.animate([{left:sx+'px',top:sy+'px',transform:'scale(.6)'},{left:(sx+tx)/2-120+'px',top:ty-180+'px',transform:'scale(1.3)'},{left:tx+'px',top:ty+'px',transform:'scale(.7)'}],{duration:1300,easing:'cubic-bezier(.3,.1,.3,1)',fill:'forwards'}).onfinish=function(){f.remove();you.classList.add('got')}};
+/* ── 音声ツアー ── */
+var TR=window.TR={a:null,marks:null,i:-1},TOUR=window.TOUR||[],MV='?v=1';
+var ICP='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',ICL='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
+document.addEventListener('click',function(e){var c=e.target.closest('[data-tour]');if(!c)return;e.preventDefault();tourStart()});
+function tourClear(){document.querySelectorAll('.tourhl').forEach(function(r){r.classList.remove('tourhl')})}
+function tourStop(){if(TR.a){TR.a.pause();TR.a=null}TR.i=-1;var b=document.getElementById('tourbar');if(b)b.remove();tourClear();document.body.classList.remove('touring')}
+function barH(){var b=document.getElementById('tourbar');return b?b.offsetHeight+30:110}
+function tourGo(j){var tg=TOUR[j][0],act=TOUR[j][1],el=null,hl=null,nm='ボランティアで見る聖書',off=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hd'))||60)+16,y=null;tourClear();
+ if(tg==='top'){el=document.getElementById('kv');y=0}
+ else if(/^c\d$/.test(tg)){el=document.getElementById(tg);hl=el;var k=+tg.slice(1)-1;if(E[k])nm='第'+(k+1)+'章　'+E[k].ja}
+ else if(tg==='you'){el=document.getElementById('you');nm='あなたの番';var yf=el.querySelector('.youfig');
+  if(act==='take'){hl=yf;if(!el.classList.contains('got'))setTimeout(function(){if(TR.i===j)document.getElementById('take').click()},2600)}
+  if(act==='verse'){el=document.querySelector('.lastv')||el;hl=el}}
+ else{el=document.querySelector('.pc[data-id="'+tg+'"]');hl=el;if(el)el.classList.add('lit');if(byId[tg])nm=byId[tg].n}
+ if(hl)hl.classList.add('tourhl');
+ if(el){var sc=function(){var r=el.getBoundingClientRect(),top=r.top+scrollY,yy=y;
+   if(yy===null){var pad=el.classList.contains('pc')?70:20,vis=innerHeight-barH()-off;yy=top-off-pad;
+    if(r.height+pad<vis)yy=top-pad-off-(vis-r.height-pad)/2}
+   if(Math.abs(yy-scrollY)>8)window.scrollTo({top:Math.max(0,yy),behavior:RM?'auto':'smooth'})};sc();[900,1900].forEach(function(ms){setTimeout(function(){if(TR.i===j)sc()},ms)})}
+ var bar=document.getElementById('tourbar');if(bar){bar.querySelector('.tt b').textContent=nm;bar.querySelector('.stub b').textContent=(j<9?'0':'')+(j+1)}}
+function tourStart(){tourStop();if(pm.classList.contains('on')){history.replaceState(null,'',location.pathname);closeP()}document.body.classList.add('touring');var bar=document.createElement('div');bar.id='tourbar';bar.setAttribute('role','region');bar.setAttribute('aria-label','音声ツアー');
+ bar.innerHTML='<div class="stub"><small>STATION</small><b>01</b><small>of '+TOUR.length+'</small></div><div class="main"><button class="tp" aria-label="一時停止">'+ICP+'</button><div class="tt"><small>AUDIO TOUR · 手と手のリレー</small><b>ボランティアで見る聖書</b><div class="tb"><i></i><em></em></div></div><button class="sp" aria-label="話す速さ">×1.0</button><button class="tx" aria-label="ツアーを終える">×</button></div>';document.body.appendChild(bar);
+ var a=TR.pre||new Audio();TR.pre=null;a.preload='auto';TR.a=a;TR.user=1;(TR.mk?Promise.resolve(TR.mk):fetch('media/voice_tour.json'+MV).then(function(r){return r.json()})).then(function(m){TR.marks=TR.mk=m});
+ var tp=bar.querySelector('.tp'),bi=bar.querySelector('.tb i'),be=bar.querySelector('.tb em'),spb=bar.querySelector('.sp'),SPS=[1,1.25,1.5,.75],rate=1;
+ try{rate=+localStorage.getItem('vl-rate')||1}catch(e){}if(SPS.indexOf(rate)<0)rate=1;
+ function setRate(r){rate=r;a.defaultPlaybackRate=r;a.playbackRate=r;a.preservesPitch=true;spb.textContent='×'+(r%1?r:r.toFixed(1));spb.classList.toggle('on',r!==1);try{localStorage.setItem('vl-rate',r)}catch(e){}}
+ spb.onclick=function(){setRate(SPS[(SPS.indexOf(rate)+1)%SPS.length])};setRate(rate);
+ a.addEventListener('loadedmetadata',function(){a.playbackRate=rate});
+ tp.onclick=function(){if(a.paused){if(a.ended)return;TR.user=1;a.play()}else a.pause()};bar.querySelector('.tx').onclick=tourStop;
+ bar.querySelector('.tb').onclick=function(ev){if(!a.duration)return;var r=this.getBoundingClientRect();a.currentTime=a.duration*Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width))};
+ a.onplay=function(){if(!TR.user){a.pause();return}TR.user=0;tp.innerHTML=ICP;tp.setAttribute('aria-label','一時停止')};a.onpause=function(){tp.innerHTML=ICL;tp.setAttribute('aria-label','再生')};
+ a.ontimeupdate=function(){if(!TR.marks)return;var j=0;for(var k=0;k<TR.marks.length;k++){if(TR.marks[k]<=a.currentTime+.1)j=k;else break}if(j!==TR.i){TR.i=j;tourGo(j)}var p=(a.currentTime/(a.duration||1)*100)+'%';bi.style.width=p;be.style.left=p};
+ a.onended=function(){a.onended=a.ontimeupdate=null;TR.pre=null;tp.innerHTML=ICL;setTimeout(function(){if(TR.a===a)tourStop()},1500)};
+ tp.innerHTML='…';if(!a.src)a.src='media/voice_tour.mp3'+MV;TR.user=1;a.currentTime=0;a.play().catch(function(){tp.innerHTML=ICL});
+ a.addEventListener('waiting',function(){if(TR.a===a)tp.innerHTML='…'});a.addEventListener('playing',function(){if(TR.a===a)tp.innerHTML=ICP})}
+window.tourGo=tourGo;window.tourStop=tourStop;window.tourStart=tourStart;
+function tourWarm(){if(TR.pre||TR.a)return;var a=new Audio();a.preload='auto';a.src='media/voice_tour.mp3'+MV;TR.pre=a;fetch('media/voice_tour.json'+MV).then(function(r){return r.json()}).then(function(m){TR.mk=m}).catch(function(){})}
+['pointerover','touchstart','focusin'].forEach(function(t){document.addEventListener(t,function(e){if(e.target.closest&&e.target.closest('[data-tour]'))tourWarm()},{passive:true})});
+if('IntersectionObserver' in window){var wio=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting})){tourWarm();wio.disconnect()}});document.querySelectorAll('.tourbtn').forEach(function(el){wio.observe(el)})}
+if(location.hash==='#tour'){history.replaceState(null,'',location.pathname);setTimeout(tourStart,400)}
 /* ── 見えたら浮かぶ ── */
 var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
