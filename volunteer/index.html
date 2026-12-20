@@ -13,14 +13,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="img/kv.webp" fetchpriority="high">
-<link rel="preload" as="image" href="img/lamp_hands.webp">
+<link rel="preload" as="image" href="img/hands_clasp.webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Kaisei+Opti:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" media="print" onload="this.media='all'">
 <style>
 /* VOICE: やさしく、あたたかく、「あなたにもできる」と背中を押す図鑑
-   IDEA: 手と手のリレー。2000年のあいだ、ひとつの灯りが人から人へ手わたされ、最後に「あなたの手」へ届く
+   IDEA: 手を取り合う。2000年のあいだ、だれかの手を取った人たちが手から手へつながり、最後に「あなたの手」へ届く
    PICTURE: ChatGPTの和紙の切り絵（人物30人・メインビジュアル・章のメダル）
    COLOUR and TYPE: 生成りの和紙、朱、深い緑、藍、木の茶色、灯りの金。Kaisei Opti（見出し）＋Zen Maru Gothic（本文）＋Cormorant（英字）
-   LAYOUT: 表紙（手のリレー）→はじめに→縫い糸の上を灯りが進むリレー（6章30人）→年表→あなたの番 */
+   LAYOUT: 表紙（手を取り合う）→起源（かたちの変化）→四つの原則→縫い糸の上を手が進むリレー（6章30人）→年表→動画→あなたの番 */
 :root{
  --paper:#f1e6cc;--paper2:#e8d8b3;--card:#fbf5e6;--ink:#3b2a1e;--sub:#7a5e44;--ver:#c4553a;--grn:#4d7257;--ind:#34507a;--wood:#8a5a36;--gold:#e8b04a;--hd:62px;
  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .14 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -101,11 +101,10 @@ section.blk{position:relative;padding:110px 5vw}
 .track{position:relative;max-width:1100px;margin:0 auto}
 .thread{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:repeating-linear-gradient(180deg,#c4553a 0 16px,transparent 16px 28px);opacity:.55}
 .thread .done{position:absolute;left:0;top:0;width:4px;height:0;background:repeating-linear-gradient(180deg,#e8902a 0 16px,transparent 16px 28px);box-shadow:0 0 10px #ffc46b}
-.flame{position:absolute;left:50%;top:0;width:78px;height:51px;margin:-34px 0 0 -39px;z-index:5;pointer-events:none}
-.flame i{position:absolute;left:89%;top:-30%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:radial-gradient(circle,#fff3c2 0,#ffd36b88 22%,#ffb54a2a 48%,transparent 70%);animation:glow 2.4s ease-in-out infinite}
-.flame .lo{position:absolute;inset:0;width:100%;height:auto;filter:drop-shadow(0 6px 6px #5a3a1a55)}
-.flame .fl{position:absolute;left:89%;top:29%;width:22px;height:auto;margin:-33px 0 0 -11px;transform-origin:50% 92%;animation:fflick 1.6s ease-in-out infinite;filter:drop-shadow(0 0 6px #ffd36bcc)}
-@keyframes fflick{0%,100%{transform:scale(1,1) skewX(0)}20%{transform:scale(.96,1.07) skewX(-3deg)}45%{transform:scale(1.03,.95) skewX(2deg)}70%{transform:scale(.98,1.05) skewX(-1deg)}}
+.flame{position:absolute;left:50%;top:0;width:84px;height:66px;margin:-40px 0 0 -42px;z-index:5;pointer-events:none}
+.flame i{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:radial-gradient(circle,#fff3c2 0,#ffd36b77 24%,#ffb54a22 50%,transparent 70%);animation:glow 2.6s ease-in-out infinite}
+.flame .hc{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 6px #5a3a1a55);animation:clasp 2.6s ease-in-out infinite}
+@keyframes clasp{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.07) rotate(2deg)}}
 @keyframes glow{50%{transform:scale(1.15);opacity:.85}}
 .era{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;margin:70px auto 40px;max-width:640px}
 .era:first-child{margin-top:0}
@@ -160,15 +159,15 @@ section.blk{position:relative;padding:110px 5vw}
 .youtx p{margin-top:12px}
 .take{margin-top:22px;display:inline-flex;align-items:center;gap:12px;padding:14px 30px 14px 22px;border:0;border-radius:999px;font:700 16px "Zen Maru Gothic",sans-serif;letter-spacing:.14em;color:#3b2a1e;background:linear-gradient(#ffe7a6,#f2b84f);box-shadow:0 4px 0 #b9801f,0 14px 30px -10px #b9801faa;cursor:pointer;transition:transform .2s}
 .take:hover{transform:translateY(-2px)}
-.take i{width:14px;height:20px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 70%,#fff 0,#ffcf5c 50%,#e57a20 80%);animation:flick .16s infinite alternate}
+.take i{width:34px;height:28px;background:url(img/hands_clasp.webp) center/contain no-repeat;animation:clasp 2s ease-in-out infinite}
 #you.got .take{display:none}
-.fly{position:fixed;z-index:80;width:30px;height:47px;margin:-24px 0 0 -15px;pointer-events:none;background:url(img/flame.webp) center/contain no-repeat;filter:drop-shadow(0 0 18px #ffd36b) drop-shadow(0 0 40px #ffb54a)}
+.fly{position:fixed;z-index:80;width:90px;height:80px;margin:-40px 0 0 -45px;pointer-events:none;background:url(img/hands_heart.webp) center/contain no-repeat;filter:drop-shadow(0 0 18px #ffd36b) drop-shadow(0 0 40px #ffb54a)}
 .ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:980px;margin:46px auto 0;text-align:left}
 .idea{padding:20px 20px 18px;background:var(--grain),var(--card);border-radius:10px;box-shadow:0 18px 30px -24px #5a3a1a;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
 #you.got .idea{opacity:1;transform:none}
 #you.got .idea:nth-child(2){transition-delay:.12s}#you.got .idea:nth-child(3){transition-delay:.24s}#you.got .idea:nth-child(4){transition-delay:.36s}#you.got .idea:nth-child(5){transition-delay:.48s}#you.got .idea:nth-child(6){transition-delay:.6s}
 .idea b{display:block;font-family:"Kaisei Opti",serif;font-size:17px;margin-bottom:4px}
-.idea b::before{content:"✋ ";}
+.idea b::before{content:"";display:inline-block;width:26px;height:20px;margin-right:6px;vertical-align:-3px;background:url(img/hands_clasp.webp) center/contain no-repeat}
 .idea p{font-size:13.5px;line-height:1.85}
 .lastv{max-width:720px;margin:56px auto 0}
 /* ── フッター ── */
@@ -223,7 +222,7 @@ footer p{max-width:760px;margin:10px auto 0;line-height:1.95;color:#d8c6a2}
 .rv.on{opacity:1;transform:none}
 .totop{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;width:50px;height:50px;border-radius:50%;background:var(--card);border:1.5px solid var(--ink);display:grid;place-items:center;text-decoration:none;font-size:20px;opacity:0;pointer-events:none;transition:opacity .3s}
 .totop.on{opacity:1;pointer-events:auto}
-/* ── オープニング：ひとつの灯りがともる ── */
+/* ── オープニング：手と手を取り合う ── */
 @property --r{syntax:'<length>';inherits:false;initial-value:0px}
 #op{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:radial-gradient(ellipse 70% 60% at 50% 44%,#3d2615 0,#1e130b 58%,#0d0805 100%);--r:0px;-webkit-mask:radial-gradient(circle at var(--ox,50%) var(--oy,40%),#0000 var(--r),#000 calc(var(--r) + 90px));mask:radial-gradient(circle at var(--ox,50%) var(--oy,40%),#0000 var(--r),#000 calc(var(--r) + 90px));cursor:pointer}
 #op.open{animation:iris 1.5s cubic-bezier(.65,0,.3,1) forwards}
@@ -231,7 +230,7 @@ footer p{max-width:760px;margin:10px auto 0;line-height:1.95;color:#d8c6a2}
 #op .in{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;color:#f6e7c8}
 #op .glow{position:absolute;left:var(--gx,62%);top:var(--gy,12%);width:min(90vw,620px);aspect-ratio:1;transform:translate(-50%,-50%) scale(.2);border-radius:50%;background:radial-gradient(circle,#ffe9a8aa 0,#ffd36b66 16%,#f39a3a2a 40%,transparent 68%);opacity:0;animation:obloom 2.2s .9s cubic-bezier(.2,.8,.2,1) forwards;pointer-events:none}
 @keyframes obloom{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-#op .hands{position:relative;width:min(62vw,300px);height:auto;opacity:0;transform:translateY(30px);filter:brightness(.35) saturate(.6);animation:ohand 2.2s .3s cubic-bezier(.2,.8,.2,1) forwards}
+#op .hands{position:relative;width:min(70vw,380px);height:auto;opacity:0;transform:translateY(30px);filter:brightness(.35) saturate(.6);animation:ohand 2.2s .3s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes ohand{60%{filter:brightness(.55) saturate(.7)}to{opacity:1;transform:none;filter:brightness(1) saturate(1) drop-shadow(0 0 30px #ffb54a55)}}
 #op p{margin:22px 0 0;font-family:"Kaisei Opti",serif;font-size:clamp(22px,3.4vw,34px);letter-spacing:.28em;line-height:1.7}
 #op p span{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(8px);animation:oword 1s cubic-bezier(.2,.8,.2,1) forwards}
@@ -248,13 +247,54 @@ footer p{max-width:760px;margin:10px auto 0;line-height:1.95;color:#d8c6a2}
 .seal svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 40s linear infinite}
 .seal svg text{font-family:"Cormorant Garamond",serif;font-size:10.6px;letter-spacing:.24em;fill:#7a5e44}
 .seal::before{content:"";position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle,#fff6dd,#f3e2bf 70%);box-shadow:0 0 0 1px #8a5a3644,0 10px 24px -12px #5a3a1a88}
-.seal img{position:absolute;left:50%;top:52%;width:52%;height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 4px 4px #5a3a1a44)}
+.kvt .sub .subic{display:block;width:clamp(64px,6vw,84px);margin:0 auto 4px;filter:drop-shadow(0 6px 8px #5a3a1a44)}
+.seal img{position:absolute;left:50%;top:50%;width:58%;animation:spin 60s linear infinite reverse;height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 4px 4px #5a3a1a44)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .cue{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:3;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-family:"Cormorant Garamond",serif;font-size:12px;letter-spacing:.35em;color:#fff7ea;text-shadow:0 1px 6px #3b2a1ecc;text-decoration:none;animation:paperin 1s 1.6s both}
 .cue i{position:relative;width:2px;height:40px;background:linear-gradient(#fff7ea00,#fff7eacc);overflow:visible}
-.cue i::after{content:"";position:absolute;left:50%;top:0;width:10px;height:15px;margin-left:-5px;background:url(img/flame.webp) center/contain no-repeat;filter:drop-shadow(0 0 6px #ffd36b);animation:cuedrop 2.2s ease-in-out infinite}
+.cue i::after{content:"";position:absolute;left:50%;top:0;width:10px;height:15px;margin-left:-5px;background:url(img/hands_clasp.webp) center/contain no-repeat;width:22px;height:18px;margin-left:-11px;filter:drop-shadow(0 0 6px #ffd36b);animation:cuedrop 2.2s ease-in-out infinite}
 @keyframes cuedrop{0%{transform:translateY(-6px);opacity:0}25%{opacity:1}80%{opacity:1}100%{transform:translateY(32px);opacity:0}}
 @media(max-width:860px){.seal{display:none}.cue{display:none}}
+/* ── 起源：かたちの変化 ── */
+.shift{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;max-width:1080px;margin:56px auto 0}
+.shift .st{padding:22px 18px 20px;text-align:center;background:var(--grain),var(--card);border-radius:14px;box-shadow:0 18px 34px -26px #5a3a1a}
+.shift .st img{height:120px;width:auto;margin:0 auto 8px;filter:drop-shadow(0 8px 8px #5a3a1a33)}
+.shift .st small{display:block;font-size:12px;color:var(--sub);letter-spacing:.1em}
+.shift .st b{display:block;font-family:"Kaisei Opti",serif;font-size:22px;color:var(--ver);margin:2px 0}
+.shift .st p{font-size:13.5px;line-height:1.8}
+.shift .ar{align-self:center;font-size:28px;color:var(--ver)}
+.steps{max-width:1080px;margin:70px auto 0;display:grid;gap:34px}
+.stp{display:grid;grid-template-columns:minmax(0,1.05fr) 1fr;gap:34px;align-items:center}
+.stp:nth-child(even){grid-template-columns:1fr minmax(0,1.05fr)}
+.stp:nth-child(even) figure{order:2}
+.stp figure{position:relative;padding:10px;background:#fbf5e6;box-shadow:0 22px 40px -26px #5a3a1a;transform:rotate(-.8deg)}
+.stp:nth-child(even) figure{transform:rotate(.8deg)}
+.stp figure img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.stp .yr{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:38px;line-height:1;color:var(--ver)}
+.stp h3{font-size:clamp(21px,2.2vw,27px);margin:6px 0 8px;line-height:1.45}
+.stp p{font-size:15px}
+.stp .bib{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;background:#e8b04a2a;color:#7a4a1c;font-size:12.5px}
+/* ── 四つの原則 ── */
+#principles{background:linear-gradient(#0000,#e8d8b355 30%,#e8d8b355 70%,#0000)}
+.prs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1100px;margin:0 auto}
+.pr{padding:22px 18px 24px;text-align:center;background:var(--grain),var(--card);border-radius:16px;box-shadow:0 22px 40px -28px #5a3a1a;transition:transform .3s}
+.pr:hover{transform:translateY(-6px) rotate(-.6deg)}
+.pr img{height:170px;width:auto;margin:0 auto 10px;filter:drop-shadow(0 10px 10px #5a3a1a33)}
+.pr b{display:block;font-family:"Kaisei Opti",serif;font-size:28px;color:var(--ver);letter-spacing:.1em}
+.pr small{display:block;font-size:13px;color:var(--sub);margin-bottom:8px}
+.pr p{font-size:14px;line-height:1.85;text-align:left}
+.prv{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1100px;margin:30px auto 0}
+.prv .verse{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center}
+.prv .verse img{width:72px;height:auto}
+.prv .verse em{display:block;font-style:normal;font-size:12px;color:var(--ver);font-weight:700;letter-spacing:.12em}
+/* ── 動画 ── */
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1100px;margin:0 auto}
+.mv figure{background:var(--grain),var(--card);border-radius:14px;padding:12px 12px 16px;box-shadow:0 22px 40px -28px #5a3a1a}
+.mv video{display:block;width:100%;aspect-ratio:16/9;border-radius:8px;background:#1d140d}
+.mv figcaption{padding:12px 6px 0}
+.mv figcaption b{display:block;font-family:"Kaisei Opti",serif;font-size:19px}
+.mv figcaption span{font-size:13px;color:var(--sub)}
+@media(max-width:860px){.kvt .sub .subic{width:46px;margin-bottom:0}.shift{grid-template-columns:1fr}.shift .ar{transform:rotate(90deg);justify-self:center}.stp,.stp:nth-child(even){grid-template-columns:1fr;gap:16px}.stp:nth-child(even) figure{order:0}.prs{grid-template-columns:1fr 1fr;gap:12px}.pr img{height:120px}.pr b{font-size:22px}.prv,.mv{grid-template-columns:1fr}}
 /* ── 音声ツアー ── */
 .kvt .btns{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 16px;margin-top:18px;animation-delay:.9s}
 .kvt .btns .go{margin-top:0}
@@ -282,7 +322,7 @@ footer p{max-width:760px;margin:10px auto 0;line-height:1.95;color:#d8c6a2}
 #tourbar .tb{position:relative;height:14px;margin-top:4px;cursor:pointer}
 #tourbar .tb::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:repeating-linear-gradient(90deg,var(--ver) 0 8px,transparent 8px 14px);opacity:.45}
 #tourbar .tb i{position:absolute;left:0;top:5px;height:4px;width:0;border-radius:2px;background:linear-gradient(90deg,#ef8a2a,#c4553a)}
-#tourbar .tb em{position:absolute;top:-6px;left:0;width:14px;height:21px;margin-left:-7px;background:url(img/flame.webp) center/contain no-repeat;filter:drop-shadow(0 0 5px #ffd36b)}
+#tourbar .tb em{position:absolute;top:-6px;left:0;width:26px;height:21px;margin-left:-13px;background:url(img/hands_clasp.webp) center/contain no-repeat;filter:drop-shadow(0 0 5px #ffd36b)}
 #tourbar .sp{flex:none;align-self:center;min-width:46px;height:30px;padding:0 8px;border:1.5px solid var(--ink);border-radius:999px;background:#fbf5e6;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit}#tourbar .sp.on{background:var(--ver);border-color:var(--ver);color:#fff7ea}
 #tourbar .tx{flex:none;border:0;background:none;font-size:22px;cursor:pointer;color:var(--sub);padding:4px 6px;align-self:center}
 body.touring .totop{display:none}
@@ -311,7 +351,7 @@ body.touring .totop{display:none}
  .fact b{font-size:24px}
  .fact span{font-size:11.5px;line-height:1.6}
  .thread,.flame{left:26px}
- .flame{width:60px;height:40px;margin:-27px 0 0 -16px}.flame .fl{width:18px;margin:-27px 0 0 -9px}.flame i{width:110px;height:110px;margin:-55px 0 0 -55px}
+ .flame{width:60px;height:48px;margin:-30px 0 0 -30px}.flame i{width:110px;height:110px;margin:-55px 0 0 -55px}
  .prs{grid-template-columns:1fr;column-gap:0;padding-left:44px}
  .pc,.pc:nth-child(even){margin:0 0 34px;transform:none;grid-template-columns:104px 1fr;padding:14px 14px 14px 8px}
  .pc::after,.pc:nth-child(even)::after{left:-38px;right:auto;width:36px}
@@ -336,12 +376,12 @@ body.touring .totop{display:none}
 </style>
 </head>
 <body>
-<div id="op" hidden><div class="in"><span class="glow"></span><img class="hands" src="img/lamp_hands.webp" alt="" width="560" height="477"><p><span>ひとつの灯りが、</span><span>手から手へ。</span></p><small>A Relay of Open Hands</small></div><button class="skip" type="button">SKIP</button></div>
+<div id="op" hidden><div class="in"><span class="glow"></span><img class="hands" src="img/hands_clasp.webp" alt="" width="520" height="409"><p><span>手と手を、</span><span>取り合って。</span></p><small>Hand in Hand</small></div><button class="skip" type="button">SKIP</button></div>
 <header id="hd">
  <a class="back" href="../" aria-label="バイブルドライブのトップへ"><b>Bible Drive</b><span>特別版</span></a>
  <span class="ttl">聖書を通してみるボランティアの歴史</span>
  <nav>
-  <a href="#intro">はじめに</a><a class="rl" href="#relay">リレー</a><a href="#history">年表</a><a class="navtour" href="#tour" data-tour>音声ツアー</a><a class="you" href="#you">あなたの番</a>
+  <a href="#intro">起源</a><a href="#principles">四つの原則</a><a class="rl" href="#relay">リレー</a><a href="#history">年表</a><a href="#movies">動画</a><a class="navtour" href="#tour" data-tour>音声ツアー</a><a class="you" href="#you">あなたの番</a>
  </nav>
 </header>
 <main>
@@ -349,12 +389,12 @@ body.touring .totop{display:none}
  <div class="kvt">
   <div class="pre"><i></i>BIBLE DRIVE 特別版<i></i></div>
   <h1><span><span class="r">聖書</span>を通してみる</span><span>ボランティアの歴史</span></h1>
-  <div class="sub">手と手のリレー<span class="en">A Relay of Open Hands</span></div>
-  <p class="lead"><span class="nb">落ち穂を残した畑の持ち主から、</span><span class="nb">戦場の看護師、</span><span class="nb">明治の孤児院、</span><span class="nb">そして今のボランティアまで。</span><br><span class="nb">2000年のあいだ、</span><span class="nb">ひとつの灯りが</span><span class="nb">手から手へわたされてきました。</span></p>
-  <div class="btns"><button class="tourbtn" data-tour type="button"><span class="st"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="bd"><b>音声ツアーで聞く（約7分）</b><small>Audio Tour · 案内人と灯りをたどる</small></span></button>
+  <div class="sub"><img class="subic" src="img/hands_clasp.webp" alt="" width="520" height="409">手を取り合う<span class="en">Hand in Hand ― 2000 years of open hands</span></div>
+  <p class="lead"><span class="nb">落ち穂を残した畑の持ち主から、</span><span class="nb">戦場の看護師、</span><span class="nb">明治の孤児院、</span><span class="nb">そして今のボランティアまで。</span><br><span class="nb">2000年のあいだ、</span><span class="nb">だれかの手を取った人たちの</span><span class="nb">手と手のつながりです。</span></p>
+  <div class="btns"><button class="tourbtn" data-tour type="button"><span class="st"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="bd"><b>音声ツアーで聞く（約7分）</b><small>Audio Tour · 案内人と手のリレーをたどる</small></span></button>
   <a class="go" href="#relay">リレーをたどる<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
  </div>
- <div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="sc" d="M60,60 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs><text><textPath href="#sc">ONE LIGHT · THIRTY HANDS · TWO THOUSAND YEARS ·</textPath></text></svg><img src="img/lamp_on.webp" alt="" width="360" height="322"></div>
+ <div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="sc" d="M60,60 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs><text><textPath href="#sc">HAND IN HAND · THIRTY LIVES · TWO THOUSAND YEARS ·</textPath></text></svg><img src="img/hands_circle.webp" alt="" width="560" height="557"></div>
  <a class="cue" href="#intro" aria-label="下へスクロール">SCROLL<i></i></a>
  <div class="kvpic" aria-hidden="true">
   <img src="img/kv.webp" alt="" width="1536" height="1024" fetchpriority="high">
@@ -375,7 +415,7 @@ body.touring .totop{display:none}
    <span class="big">voluntas</span>
    <h3>「自分から、すすんで」</h3>
    <p>ボランティア（volunteer）は、ラテン語の「ウォルンタス（自分の意志）」から生まれたことばです。だれかに言われたからではなく、自分の心が動いて、だれかのために手をさしだすこと。</p>
-   <p style="margin-top:10px">聖書には、その「心が動く」ことがくり返し描かれています。倒れた人を見て「かわいそうに思い」近よったサマリア人。弟子たちの足を洗ったイエス。この図鑑は、そのバトンを受けとった人たちの物語です。</p>
+   <p style="margin-top:10px">聖書には、その「心が動く」ことがくり返し描かれています。倒れた人を見て「かわいそうに思い」近よったサマリア人。弟子たちの足を洗ったイエス。この図鑑は、その手を取り、次の人へつないでいった人たちの物語です。</p>
   </div>
   <div class="rv">
    <div class="verse"><q>自分を愛するようにあなたの隣り人を愛せよ。</q><small>マルコによる福音書12章31節（口語訳）</small></div>
@@ -385,13 +425,41 @@ body.touring .totop{display:none}
  <div class="facts rv">
   <div class="fact"><b>369<small>年</small></b><span>世界で最初といわれる病院「バシリアス」ができはじめる</span></div>
   <div class="fact"><b>1863<small>年</small></b><span>敵も味方も助ける「赤十字」が生まれる</span></div>
-  <div class="fact"><b>137<small>万人</small></b><span>1995年、阪神・淡路大震災の1年間で活動したボランティア（延べ）</span></div>
+  <div class="fact"><b>約138<small>万人</small></b><span>1995年、阪神・淡路大震災の1年間で活動したボランティア（延べ）</span></div>
+ </div>
+ <div class="shift rv">
+  <div class="st"><img src="img/hands_lift.webp" alt="" loading="lazy" width="520" height="524"><small>古代〜</small><b>施す</b><p>持てる者が、持たない者へ。上から下へさしのべる手。</p></div>
+  <div class="ar" aria-hidden="true">→</div>
+  <div class="st"><img src="img/hands_clasp.webp" alt="" loading="lazy" width="520" height="409"><small>1617年・1884年〜</small><b>ともに生きる</b><p>同じ町に住み、となりに並んで、手を取り合う。</p></div>
+  <div class="ar" aria-hidden="true">→</div>
+  <div class="st"><img src="img/hands_circle.webp" alt="" loading="lazy" width="560" height="557"><small>1995年・1998年〜</small><b>市民の参加</b><p>みんなが手を重ね、自分たちで社会をつくる。</p></div>
+ </div>
+ <div class="steps">
+  <div class="stp rv"><figure><img src="img/sc_volunteer.webp" alt="1600年ごろのイギリスの町で、自分から手を挙げる若者" loading="lazy" width="734" height="469"></figure><div><div class="yr">c.1600</div><h3>「志願兵」ということばから</h3><p>英語の volunteer は、もとは命じられてではなく、自分から名乗り出た志願兵のことでした。語源はラテン語の「ウォルンタス（意志）」。<b>自分の意志で</b>という核は、今も変わりません。</p></div></div>
+  <div class="stp rv"><figure><img src="img/sc_toynbee.webp" alt="1880年代のロンドンの下町で、子どもたちに本を読む大学生たち" loading="lazy" width="734" height="469"></figure><div><div class="yr">1884</div><h3>施しから、ともに暮らすへ<br>― トインビー・ホール</h3><p>産業革命で都市の貧困が深まるなか、牧師サミュエル・バーネットがロンドンにトインビー・ホールを開きます。大学生たちが貧しい地区に住みこみ、教えるのと同じだけ学ぼうとしました（セツルメント運動）。</p><span class="bib">その前の1617年には、司祭ヴァンサン・ド・ポールが、町の人々の「愛徳の会」をつくっています</span></div></div>
+  <div class="stp rv"><figure><img src="img/sc_yui.webp" alt="江戸時代の村で、みんなで田植えをする人々" loading="lazy" width="734" height="469"></figure><div><div class="yr">結</div><h3>日本の助け合い ―「結（ゆい）」</h3><p>日本にも、田植えや屋根ふきを村じゅうで助け合う「結」の伝統がありました。ただそれは、村の中の、半ば義務の助け合い。<b>自分の意志で、村の外のだれかへ</b>という形は、近代に広がっていきます。</p></div></div>
+  <div class="stp rv"><figure><img src="img/sc_1923.webp" alt="関東大震災のあと、焼け跡で人々に食べ物を配る学生たち" loading="lazy" width="734" height="469"></figure><div><div class="yr">1923</div><h3>関東大震災と、学生たち</h3><p>震災のとき、クリスチャンの賀川豊彦はすぐに東京へかけつけ、学生たちも救援にあたりました。学生たちは翌1924年、トインビー・ホールにならって「東京帝大セツルメント」を開きます。</p><span class="bib">そして1995年の阪神・淡路大震災では、1年で延べ約138万人。1998年にはNPO法が生まれました</span></div></div>
  </div>
 </section>
 
+<section class="blk" id="principles">
+ <div class="sh rv"><span class="en">Four Principles</span><h2>ボランティアの<wbr>四つの原則</h2><p>いまのボランティアは、ふつう、この四つの原則で説明されます。</p><div class="stitch"></div></div>
+ <div class="prs">
+  <div class="pr rv"><img src="img/pr_jihatsu.webp" alt="自分から手を挙げる少年" loading="lazy"><b>自発性</b><small>自分の意志で</small><p>だれかに命じられてではなく、自分の心が動いて始めること。語源の「ウォルンタス（意志）」そのものです。</p></div>
+  <div class="pr rv"><img src="img/pr_mushou.webp" alt="パンと水差しを差し出す両手" loading="lazy"><b>無償性</b><small>見返りを求めない</small><p>お金や見返りを目的にしないこと。交通費などの実費を受けとる「有償ボランティア」もあります。</p></div>
+  <div class="pr rv"><img src="img/pr_shakai.webp" alt="小さな町を支える両手" loading="lazy"><b>社会性</b><small>社会のために</small><p>自分や身内のためだけでなく、まわりの人や社会のために行うこと。「公益性」ともいいます。</p></div>
+  <div class="pr rv"><img src="img/pr_senku.webp" alt="ランタンを掲げて夜明けの道を進む人" loading="lazy"><b>先駆性</b><small>制度より先に</small><p>まだ制度や仕組みがないところで、先に気づいて動くこと。病院も赤十字もNPO法も、ここから生まれました。</p></div>
+ </div>
+ <div class="prv">
+  <div class="verse rv"><img src="img/pr_mushou.webp" alt="" loading="lazy"><div><em>無償性と重なることば</em><q>ただで受けたのだから、ただで与えるがよい。</q><small>マタイによる福音書10章8節（口語訳）</small></div></div>
+  <div class="verse rv"><img src="img/pr_jihatsu.webp" alt="" loading="lazy"><div><em>自発性と重なることば</em><q>各自は惜しむ心からでなく、また、しいられてでもなく、自ら心で決めたとおりにすべきである。</q><small>コリント人への第二の手紙9章7節（口語訳）</small></div></div>
+ </div>
+</section>
+
+
 <section class="blk" id="relay">
- <div class="sh rv"><span class="en">The Relay</span><h2>手から手へ、<wbr>2000年のリレー</h2><p>下へ進むと、縫い糸の上を灯りが進み、灯りが届いた人に色がともります。人物を押すと、くわしい紹介がひらきます。</p><div class="stitch"></div></div>
- <div class="track" id="track"><div class="thread"><div class="done" id="done"></div></div><div class="flame" id="flame" aria-hidden="true"><i></i><img class="lo" src="img/lamp_off.webp" alt="" width="200" height="132"><img class="fl" src="img/flame.webp" alt="" width="120" height="189"></div><div id="eras"></div></div>
+ <div class="sh rv"><span class="en">The Relay</span><h2>手から手へ、<wbr>2000年のつながり</h2><p>下へ進むと、縫い糸の上を「つないだ手」が進み、手が届いた人に色がつきます。人物を押すと、くわしい紹介がひらきます。</p><div class="stitch"></div></div>
+ <div class="track" id="track"><div class="thread"><div class="done" id="done"></div></div><div class="flame" id="flame" aria-hidden="true"><i></i><img class="hc" src="img/hands_clasp.webp" alt="" width="520" height="409"></div><div id="eras"></div></div>
 </section>
 
 <section class="blk" id="history">
@@ -399,14 +467,22 @@ body.touring .totop{display:none}
  <ol class="tl" id="tl"></ol>
 </section>
 
+<section class="blk" id="movies">
+ <div class="sh rv"><span class="en">Movies</span><h2>動画で見る</h2><div class="stitch"></div></div>
+ <div class="mv">
+  <figure class="rv"><video controls preload="none" playsinline poster="media/pv_poster.jpg" src="media/pv.mp4"></video><figcaption><b>PV　手を取り合った2000年</b><span>約1分40秒 ・ ナレーション：VOICEVOX 青山龍星</span></figcaption></figure>
+  <figure class="rv"><video controls preload="none" playsinline poster="media/origin_poster.jpg" src="media/origin.mp4"></video><figcaption><b>解説　ボランティアは、どのように生まれたのか</b><span>約3分40秒 ・ ことば、考え方、出来事から</span></figcaption></figure>
+ </div>
+</section>
+
 <section class="blk" id="you">
  <div class="sh rv"><span class="en">Your Turn</span><div class="stitch"></div></div>
  <div class="youbox rv">
-  <div class="youfig"><img src="img/p_you.webp" alt="オレンジのビブスを着て、灯りを持って手をさしだす若いボランティア" loading="lazy"><span class="halo"></span></div>
+  <div class="youfig"><img src="img/p_you.webp" alt="オレンジのビブスを着て、手をさしだす若いボランティア" loading="lazy"><span class="halo"></span></div>
   <div class="youtx">
-   <h2>つぎの灯りは、<wbr>あなたの手に。</h2>
-   <p>ボアズの麦畑から2000年。灯りはたくさんの手をわたって、いま、ここまで来ました。大きなことでなくてかまいません。目の前のひとりに気づくこと。それが、つぎのリレーの始まりです。</p>
-   <button class="take" id="take" type="button"><i></i>灯りを受けとる</button>
+   <h2>つぎは、<wbr>あなたの手で。</h2>
+   <p>ボアズの麦畑から2000年。たくさんの手が、だれかの手を取り、いま、ここまでつながってきました。大きなことでなくてかまいません。目の前のひとりに気づいて、手をさしのべること。それが、つぎのつながりの始まりです。</p>
+   <button class="take" id="take" type="button"><i></i>手をさしのべる</button>
   </div>
  </div>
  <div class="ideas" id="ideas">
@@ -421,7 +497,7 @@ body.touring .totop{display:none}
 </section>
 </main>
 <footer>
- <div class="lg">Bible Drive · A Relay of Open Hands</div>
+ <div class="lg">Bible Drive · Hand in Hand</div>
  <nav><a href="../">バイブルドライブのトップ</a><a href="../people/">偉人で見る聖書</a><a href="../heritage/">世界遺産で見る聖書</a><a href="https://galyea2.github.io/bible-zukan/" target="_blank" rel="noopener">聖書図鑑 ↗</a></nav>
  <p>聖書のことばは口語訳（1955年）から引用しています。年や数は資料によって幅があるため「ごろ」「およそ」と書き、伝承によるものは「伝えられる」と書きました。人物の絵は、資料をもとにChatGPTで作った切り絵風のイラストで、実際の姿とはちがいます。</p>
 </footer>
@@ -449,7 +525,7 @@ var th='',lc=-1;H.slice().sort(function(a,b){return a.c-b.c}).forEach(function(x
  if(x.c!==lc){lc=x.c;th+='<li class="ch" style="--c:'+COL[x.c]+'"><span class="y">'+ROM[x.c]+'</span><span class="t"><b>'+E[x.c].ja+'</b></span></li>'}
  th+='<li style="--c:'+COL[x.c]+'"><span class="y">'+x.y+'</span><span class="t">'+x.t+(x.p.length?'<br>'+x.p.map(function(id){return '<a href="#p/'+id+'">'+byId[id].n+'</a>'}).join(''):'')+'</span></li>'});
 document.getElementById('tl').innerHTML=th;
-/* ── 灯りが縫い糸の上を進む ── */
+/* ── つないだ手が縫い糸の上を進む ── */
 var track=document.getElementById('track'),flame=document.getElementById('flame'),done=document.getElementById('done'),cards=[].slice.call(document.querySelectorAll('.pc')),meds=[].slice.call(document.querySelectorAll('.medal'));
 function tick(){var r=track.getBoundingClientRect(),y=innerHeight*.55-r.top,f=Math.max(0,Math.min(r.height,y));
  flame.style.transform='translateY('+f.toFixed(0)+'px)';done.style.height=f.toFixed(0)+'px';
@@ -484,7 +560,7 @@ pm.addEventListener('click',function(ev){var g=ev.target.closest('[data-go]');if
 addEventListener('keydown',function(ev){if(ev.key==='Escape'&&pm.classList.contains('on')){history.replaceState(null,'',location.pathname);closeP()}});
 function route(){var hs=location.hash;if(hs.indexOf('#p/')===0)openP(hs.slice(3));else if(pm.classList.contains('on'))closeP()}
 addEventListener('hashchange',route);route();
-/* ── あなたの番：灯りを受けとる ── */
+/* ── あなたの番：手をさしのべる ── */
 document.getElementById('take').onclick=function(){var you=document.getElementById('you'),fig=you.querySelector('.youfig'),r=fig.getBoundingClientRect(),tx=r.left+r.width*.7,ty=r.top+r.height*.31;
  if(RM){you.classList.add('got');return}
  var f=document.createElement('div');f.className='fly';document.body.appendChild(f);
@@ -494,7 +570,7 @@ document.getElementById('take').onclick=function(){var you=document.getElementBy
  if(RM||seen||location.hash){op.remove();return}
  op.hidden=false;kv.classList.add('hold');document.documentElement.style.overflow='hidden';
  var hands=op.querySelector('.hands'),gl=op.querySelector('.glow'),done=false;
- function place(){var r=hands.getBoundingClientRect(),inr=op.querySelector('.in').getBoundingClientRect(),fx=r.left+r.width*.665,fy=r.top+r.height*.13;
+ function place(){var r=hands.getBoundingClientRect(),inr=op.querySelector('.in').getBoundingClientRect(),fx=r.left+r.width*.5,fy=r.top+r.height*.62;
   gl.style.setProperty('--gx',(fx-inr.left)+'px');gl.style.setProperty('--gy',(fy-inr.top)+'px');op.style.setProperty('--ox',fx+'px');op.style.setProperty('--oy',fy+'px')}
  if(hands.complete)place();else hands.onload=place;
  function go(){if(done)return;done=true;place();try{sessionStorage.setItem('vl-op','1')}catch(e){}
