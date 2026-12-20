@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ボランティアで見る聖書 | バイブルドライブ</title>
+<meta name="description" content="聖書の「となり人」から、病院のはじまり、赤十字、日本の福祉の源流、そして今のボランティアまで。2000年の「手と手のリレー」を30人でたどる図鑑。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ボランティアで見る聖書 | バイブルドライブ">
+<meta property="og:description" content="手と手のリレー。2000年の「となり人」たちを30人でたどる図鑑。">
+<meta property="og:url" content="https://dosgozi-beep.github.io/bible-drive/volunteer/">
+<meta property="og:image" content="https://dosgozi-beep.github.io/bible-drive/volunteer/img/kv.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/kv.webp" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Kaisei+Opti:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" media="print" onload="this.media='all'">
+<style>
+/* VOICE: やさしく、あたたかく、「あなたにもできる」と背中を押す図鑑
+   IDEA: 手と手のリレー。2000年のあいだ、ひとつの灯りが人から人へ手わたされ、最後に「あなたの手」へ届く
+   PICTURE: ChatGPTの和紙の切り絵（人物30人・メインビジュアル・章のメダル）
+   COLOUR and TYPE: 生成りの和紙、朱、深い緑、藍、木の茶色、灯りの金。Kaisei Opti（見出し）＋Zen Maru Gothic（本文）＋Cormorant（英字）
+   LAYOUT: 表紙（手のリレー）→はじめに→縫い糸の上を灯りが進むリレー（6章30人）→年表→あなたの番 */
+:root{
+ --paper:#f1e6cc;--paper2:#e8d8b3;--card:#fbf5e6;--ink:#3b2a1e;--sub:#7a5e44;--ver:#c4553a;--grn:#4d7257;--ind:#34507a;--wood:#8a5a36;--gold:#e8b04a;--hd:62px;
+ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .14 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ --fiber:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .38 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hd)}
+body{font:16px/1.95 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;color:var(--ink);background:var(--grain),var(--fiber),var(--paper);letter-spacing:.03em;overflow-x:hidden;line-break:strict;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.kai{font-family:"Kaisei Opti","Hiragino Mincho ProN",serif;font-weight:700;word-break:keep-all}
+.en{font-family:"Cormorant Garamond",serif;font-style:italic}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--ver);outline-offset:4px}
+/* ── ヘッダー ── */
+#hd{position:fixed;inset:0 0 auto;height:var(--hd);z-index:50;display:flex;align-items:center;gap:18px;padding:0 24px;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(8px);border-bottom:1px dashed #8a5a3666;transition:transform .4s}
+#hd .back{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:12px;color:var(--sub);white-space:nowrap}
+#hd .back b{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;color:var(--ink);letter-spacing:.06em}
+#hd .ttl{font-family:"Kaisei Opti",serif;font-weight:700;font-size:16px;white-space:nowrap}
+#hd nav{margin-left:auto;display:flex;gap:4px}
+#hd nav a{text-decoration:none;font-size:13px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+#hd nav a:hover{background:#c4553a1a;color:var(--ver)}
+#hd nav a.you{background:var(--ver);color:#fff7ea}
+/* ── 表紙 ── */
+#kv{position:relative;height:max(100svh,660px);overflow:hidden;background:#f3e2bf}
+.kvpic{position:absolute;left:50%;bottom:0;width:max(100vw,calc(max(100svh,660px)*1.5));aspect-ratio:3/2;transform:translateX(-50%)}
+.kvpic>img{width:100%;height:100%;object-fit:cover}
+.lamp{position:absolute;width:6.5%;aspect-ratio:1;transform:translate(-50%,-62%);border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff6c8 0,#ffd779aa 22%,#ffb54a33 48%,transparent 70%);mix-blend-mode:screen;opacity:.35;animation:relay 7.2s ease-in-out infinite;animation-delay:calc(var(--i)*1s)}
+@keyframes relay{0%,100%{opacity:.3;transform:translate(-50%,-62%) scale(.9)}8%{opacity:1;transform:translate(-50%,-62%) scale(1.35)}22%{opacity:.55;transform:translate(-50%,-62%) scale(1)}}
+.newfire{position:absolute;left:93.6%;top:73%;width:2.2%;aspect-ratio:.6;transform:translate(-50%,-100%);pointer-events:none;opacity:0;animation:newfire 7.2s ease-in-out infinite;animation-delay:5s}
+.newfire::before{content:"";position:absolute;inset:0;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 70%,#fff8d8 0,#ffd36b 40%,#f08b2c 75%,transparent 78%);filter:blur(.5px);animation:flick .18s ease-in-out infinite alternate}
+.newfire::after{content:"";position:absolute;left:50%;top:60%;width:500%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#ffe08a99,transparent 65%);mix-blend-mode:screen}
+@keyframes newfire{0%,10%{opacity:0;transform:translate(-50%,-100%) scale(.2)}22%,80%{opacity:1;transform:translate(-50%,-100%) scale(1)}100%{opacity:0}}
+@keyframes flick{to{transform:scaleY(1.08) scaleX(.94)}}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 10px #ffd36b;pointer-events:none;opacity:0;offset-path:path("M0,0 C60,-70 140,-60 200,0");animation:spark 7.2s ease-in-out infinite}
+@keyframes spark{0%{offset-distance:0;opacity:0}5%{opacity:1}13%{offset-distance:100%;opacity:.9}16%,100%{opacity:0;offset-distance:100%}}
+.kvt{position:absolute;left:50%;top:calc(var(--hd) + 5vh);transform:translateX(-50%);width:min(820px,92vw);text-align:center;z-index:2}
+.kvt::before{content:"";position:absolute;inset:-6% -14% -14%;z-index:-1;background:radial-gradient(ellipse 50% 52% at 50% 46%,#f6ead0f2 40%,#f6ead0aa 62%,transparent 78%);pointer-events:none}
+.kvt .pre{display:inline-flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.3em;color:var(--sub)}
+.kvt .pre i{width:46px;height:1px;background:currentColor}
+.kvt h1{margin:14px 0 6px;font-size:clamp(40px,6.6vw,86px);line-height:1.12;letter-spacing:.06em;color:#3b2a1e;text-shadow:2px 2px 0 #f7ecd2,4px 4px 0 #d9c39a,6px 7px 0 #b8975f33,0 14px 30px #8a5a3633}
+.kvt h1 span{display:inline-block}
+.kvt h1 .r{color:var(--ver)}
+.kvt .sub{font-family:"Kaisei Opti",serif;font-size:clamp(16px,1.9vw,22px);letter-spacing:.2em}
+.kvt .sub .en{display:block;font-size:clamp(15px,1.5vw,19px);letter-spacing:.08em;color:var(--sub);margin-top:2px}
+.nb{display:inline-block}
+.kvt .lead{margin:14px auto 0;max-width:640px;text-shadow:0 0 8px #f6ead0,0 0 14px #f6ead0;font-weight:500;font-size:15px;line-height:2.05}
+.kvt .go{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:11px 26px 11px 22px;border-radius:999px;background:var(--ver);color:#fff7ea;text-decoration:none;font-weight:700;letter-spacing:.12em;box-shadow:0 3px 0 #8f3622,0 12px 24px -10px #8f3622aa;transition:transform .2s}
+.kvt .go:hover{transform:translateY(-2px)}
+.kvt .go svg{width:18px;height:18px}
+.kvt>*{animation:paperin 1s cubic-bezier(.2,.9,.25,1) both}
+.kvt .pre{animation-delay:.1s}.kvt h1{animation-delay:.25s}.kvt .sub{animation-delay:.5s}.kvt .lead{animation-delay:.7s}.kvt .go{animation-delay:.9s}
+@keyframes paperin{from{opacity:0;transform:translateY(18px) rotate(-1.5deg)}}
+.kvpic{animation:kvrise 1.6s cubic-bezier(.2,.9,.25,1) both}
+@keyframes kvrise{from{opacity:0;transform:translate(-50%,6%)}}
+/* ── 共通の見出し ── */
+section.blk{position:relative;padding:110px 5vw}
+.sh{text-align:center;margin-bottom:46px}
+.sh .en{display:block;font-size:20px;color:var(--ver);letter-spacing:.08em}
+.sh h2{font-size:clamp(28px,3.4vw,42px);letter-spacing:.1em;line-height:1.4}
+.sh p{max-width:640px;margin:14px auto 0;color:#5a4330}
+.stitch{height:12px;max-width:340px;margin:18px auto 0;background:repeating-linear-gradient(90deg,var(--ver) 0 14px,transparent 14px 24px) center/100% 2px no-repeat}
+/* ── はじめに ── */
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;max-width:1080px;margin:0 auto;align-items:center}
+.tagcard{position:relative;padding:34px 34px 30px;background:var(--grain),var(--card);border-radius:6px;box-shadow:0 1px 0 #fff inset,0 20px 40px -24px #5a3a1a88;transform:rotate(-1deg)}
+.tagcard::before{content:"";position:absolute;left:50%;top:-10px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--paper2);box-shadow:inset 0 2px 3px #0003}
+.tagcard h3{font-size:22px;margin-bottom:10px}
+.tagcard .big{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:44px;line-height:1;color:var(--ver)}
+.tagcard p{font-size:15px}
+.verse{padding:30px 32px;border-left:4px solid var(--gold);background:#fff8e6aa;border-radius:0 8px 8px 0}
+.verse q{display:block;font-family:"Kaisei Opti",serif;font-size:clamp(19px,2vw,25px);line-height:1.75;quotes:"「" "」"}
+.verse small{display:block;margin-top:10px;color:var(--sub);font-size:12.5px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1080px;margin:40px auto 0}
+.fact{text-align:center;padding:20px 12px;background:#fbf5e6cc;border:1px dashed #8a5a3680;border-radius:12px}
+.fact b{display:block;font-family:"Kaisei Opti",serif;font-size:34px;color:var(--ver);line-height:1.2}
+.fact b small{font-size:15px;margin-left:2px}
+.fact span{font-size:13px;color:#5a4330}
+/* ── リレー ── */
+#relay{padding-top:90px}
+.track{position:relative;max-width:1100px;margin:0 auto}
+.thread{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:repeating-linear-gradient(180deg,#c4553a 0 16px,transparent 16px 28px);opacity:.55}
+.thread .done{position:absolute;left:0;top:0;width:4px;height:0;background:repeating-linear-gradient(180deg,#e8902a 0 16px,transparent 16px 28px);box-shadow:0 0 10px #ffc46b}
+.flame{position:absolute;left:50%;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;z-index:5;pointer-events:none}
+.flame i{position:absolute;inset:-60%;border-radius:50%;background:radial-gradient(circle,#fff3c2 0,#ffd36b77 25%,#ffb54a22 50%,transparent 70%);animation:glow 2.4s ease-in-out infinite}
+.flame b{position:absolute;left:50%;bottom:30%;width:18px;height:28px;margin-left:-9px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 72%,#fffbe6 0,#ffd36b 42%,#ef8a2a 76%,transparent 79%);animation:flick .16s ease-in-out infinite alternate}
+.flame s{position:absolute;left:50%;bottom:0;width:34px;height:16px;margin-left:-17px;border-radius:0 0 50% 50%/0 0 100% 100%;background:linear-gradient(#a66a3c,#6e4020);box-shadow:inset 0 3px 0 #c58a55}
+@keyframes glow{50%{transform:scale(1.15);opacity:.85}}
+.era{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;margin:70px auto 40px;max-width:640px}
+.era:first-child{margin-top:0}
+.medal{width:150px;aspect-ratio:1;border-radius:50%;background:var(--card);box-shadow:0 0 0 6px var(--paper),0 0 0 8px #8a5a3655,0 18px 30px -16px #5a3a1a99;overflow:hidden;display:grid;place-items:center;transition:filter .8s,transform .8s}
+.medal img{width:100%;height:100%;object-fit:cover}
+.medal .n{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:54px;color:var(--ver)}
+.era .no{margin-top:16px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--ver);letter-spacing:.1em}
+.era h2{font-size:clamp(26px,3vw,36px);letter-spacing:.12em;line-height:1.35;background:var(--paper);padding:0 14px}
+.era .yr{display:inline-block;margin:6px 0 12px;padding:1px 14px;border:1px solid var(--wood);border-radius:999px;font-size:12.5px;color:var(--wood);background:var(--paper)}
+.era p{font-size:15px;line-height:2;background:#f1e6ccee;padding:4px 10px;border-radius:8px}
+.prs{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;column-gap:120px}
+.pc{position:relative;display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:end;margin:0 0 54px;padding:18px 20px 18px 14px;background:var(--grain),var(--card);border-radius:10px;box-shadow:0 1px 0 #fff inset,0 22px 40px -28px #5a3a1a;cursor:pointer;transition:transform .35s,box-shadow .35s,filter .9s;filter:saturate(.35) brightness(.97)}
+.pc:nth-child(odd){transform:rotate(-.6deg)}.pc:nth-child(even){transform:rotate(.6deg);margin-top:110px}
+.pc:hover{transform:translateY(-6px) rotate(0);box-shadow:0 1px 0 #fff inset,0 30px 50px -28px #5a3a1a}
+.pc.lit{filter:none}
+.pc::after{content:"";position:absolute;top:50%;width:60px;height:2px;background:repeating-linear-gradient(90deg,#c4553a88 0 8px,transparent 8px 14px)}
+.pc:nth-child(odd)::after{right:-60px}.pc:nth-child(even)::after{left:-60px}
+.pc .fig{position:relative;height:210px;margin:-58px 0 -6px}
+.pc .fig::before{content:"";position:absolute;left:10%;right:10%;bottom:2%;height:42%;border-radius:50%;background:radial-gradient(#ffd77a66,transparent 70%);opacity:0;transition:opacity .9s}
+.pc.lit .fig::before{opacity:1}
+.pc .fig img{position:relative;height:100%;width:auto;max-width:none;margin:0 auto;filter:drop-shadow(0 8px 6px #5a3a1a40)}
+.pc .tx{padding-bottom:4px}
+.pc .yr{font-size:11.5px;color:var(--wood);letter-spacing:.08em}
+.pc h3{font-size:21px;line-height:1.35;margin:2px 0}
+.pc .enn{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:15px;color:var(--sub);line-height:1.2}
+.pc .one{margin-top:8px;font-size:14px;line-height:1.85}
+.pc .more{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;color:var(--ver);font-weight:700}
+.pc .more::after{content:"→";transition:transform .2s}.pc:hover .more::after{transform:translateX(4px)}
+.pc .btn{position:absolute;inset:0;border:0;background:none;cursor:pointer;border-radius:10px}
+.baton{grid-column:1/-1;display:none}
+/* ── 年表 ── */
+#history{background:linear-gradient(#0000,#e8d8b355 20%,#e8d8b355 80%,#0000)}
+.tl{max-width:860px;margin:0 auto;list-style:none;position:relative}
+.tl::before{content:"";position:absolute;left:118px;top:6px;bottom:6px;width:2px;background:repeating-linear-gradient(180deg,var(--wood) 0 6px,transparent 6px 11px);opacity:.6}
+.tl li{position:relative;display:grid;grid-template-columns:104px 1fr;gap:34px;padding:10px 0}
+.tl li::before{content:"";position:absolute;left:112px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--c,var(--ver))}
+.tl .y{text-align:right;font-family:"Kaisei Opti",serif;font-weight:700;font-size:15px;color:var(--c,var(--ver));padding-top:6px;white-space:nowrap}
+.tl .t{font-size:14.5px;line-height:1.85}
+.tl .t a{display:inline-block;margin:4px 6px 0 0;padding:0 10px;border-radius:999px;background:#fbf5e6;border:1px solid #8a5a3655;font-size:12px;text-decoration:none}
+.tl .t a:hover{border-color:var(--ver);color:var(--ver)}
+.tl li.ch{padding-top:26px}
+.tl li.ch .t b{font-family:"Kaisei Opti",serif;font-size:17px;color:var(--c)}
+/* ── あなたの番 ── */
+#you{text-align:center;padding-bottom:140px;overflow:hidden}
+.youbox{position:relative;max-width:980px;margin:0 auto;display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:center;text-align:left}
+.youfig{position:relative;height:430px}
+.youfig img{height:100%;width:auto;max-width:none;margin:0 auto;filter:drop-shadow(0 14px 10px #5a3a1a44) saturate(.5);transition:filter 1.2s}
+.youfig .halo{position:absolute;left:70%;top:31%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:radial-gradient(circle,#fff4c4 0,#ffd36b88 30%,transparent 70%);mix-blend-mode:screen;opacity:0;transform:scale(.3);transition:opacity 1s .6s,transform 1.4s .6s}
+#you.got .youfig img{filter:drop-shadow(0 14px 10px #5a3a1a44)}
+#you.got .youfig .halo{opacity:1;transform:scale(1)}
+.youtx h2{font-size:clamp(28px,3.4vw,42px);letter-spacing:.1em;line-height:1.4}
+.youtx p{margin-top:12px}
+.take{margin-top:22px;display:inline-flex;align-items:center;gap:12px;padding:14px 30px 14px 22px;border:0;border-radius:999px;font:700 16px "Zen Maru Gothic",sans-serif;letter-spacing:.14em;color:#3b2a1e;background:linear-gradient(#ffe7a6,#f2b84f);box-shadow:0 4px 0 #b9801f,0 14px 30px -10px #b9801faa;cursor:pointer;transition:transform .2s}
+.take:hover{transform:translateY(-2px)}
+.take i{width:14px;height:20px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 70%,#fff 0,#ffcf5c 50%,#e57a20 80%);animation:flick .16s infinite alternate}
+#you.got .take{display:none}
+.fly{position:fixed;z-index:80;width:26px;height:38px;margin:-19px 0 0 -13px;pointer-events:none;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 70%,#fffbe6 0,#ffd36b 45%,#ef8a2a 78%,transparent 80%);box-shadow:0 0 40px 14px #ffd36b88}
+.ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:980px;margin:46px auto 0;text-align:left}
+.idea{padding:20px 20px 18px;background:var(--grain),var(--card);border-radius:10px;box-shadow:0 18px 30px -24px #5a3a1a;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+#you.got .idea{opacity:1;transform:none}
+#you.got .idea:nth-child(2){transition-delay:.12s}#you.got .idea:nth-child(3){transition-delay:.24s}#you.got .idea:nth-child(4){transition-delay:.36s}#you.got .idea:nth-child(5){transition-delay:.48s}#you.got .idea:nth-child(6){transition-delay:.6s}
+.idea b{display:block;font-family:"Kaisei Opti",serif;font-size:17px;margin-bottom:4px}
+.idea b::before{content:"✋ ";}
+.idea p{font-size:13.5px;line-height:1.85}
+.lastv{max-width:720px;margin:56px auto 0}
+/* ── フッター ── */
+footer{padding:60px 5vw 90px;text-align:center;background:#3b2a1e;color:#efe0c2;font-size:13px}
+footer .lg{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px;letter-spacing:.08em}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0}
+footer nav a{padding:6px 16px;border:1px solid #efe0c255;border-radius:999px;text-decoration:none}
+footer p{max-width:760px;margin:10px auto 0;line-height:1.95;color:#d8c6a2}
+/* ── モーダル ── */
+#pm{position:fixed;inset:0;z-index:90;display:none;place-items:center;padding:20px;background:#2a1d1299;backdrop-filter:blur(4px);overflow:auto}
+#pm.on{display:grid}
+#pm .box{position:relative;width:min(940px,100%);margin:auto 0;background:var(--grain),var(--card);border-radius:14px;box-shadow:0 40px 80px -30px #000a;animation:pop .45s cubic-bezier(.2,1.2,.4,1)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}}
+#pm .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);font-size:20px;cursor:pointer;z-index:3}
+#pm .top{display:grid;grid-template-columns:300px 1fr;gap:28px;padding:36px 40px 10px}
+#pm .fig{position:relative;height:420px;display:flex;align-items:flex-end;justify-content:center}
+#pm .fig::before{content:"";position:absolute;left:5%;right:5%;bottom:0;height:46%;border-radius:50%;background:radial-gradient(#ffd77a55,transparent 70%)}
+#pm .fig img{position:relative;height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 12px 8px #5a3a1a44)}
+#pm .era-t{font-size:12.5px;color:var(--ver);letter-spacing:.1em}
+#pm h2{font-size:clamp(26px,3vw,36px);line-height:1.35;margin:4px 0 0}
+#pm .enn{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--sub)}
+#pm .meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#pm .meta span{font-size:12px;padding:1px 12px;border-radius:999px;border:1px solid #8a5a3666}
+#pm .one{font-family:"Kaisei Opti",serif;font-size:18px;line-height:1.7;color:var(--ver)}
+#pm .q{margin-top:16px;padding:16px 20px;border-left:4px solid var(--gold);background:#fff6dd}
+#pm .q q{display:block;font-family:"Kaisei Opti",serif;font-size:16.5px;line-height:1.85;quotes:"「" "」"}
+#pm .q small{display:block;margin-top:6px;font-size:12px;color:var(--sub)}
+#pm .sec{padding:8px 40px 0}
+#pm .sec h4{display:flex;align-items:center;gap:10px;font-size:18px;margin:22px 0 10px}
+#pm .sec h4 .en{font-size:16px;color:var(--ver)}
+#pm .sec h4::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,#c4553a66 0 8px,transparent 8px 14px)}
+#pm .sec p{font-size:15px;margin-bottom:10px}
+#pm .life{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+#pm .life li{padding:12px 16px;background:#f6ecd4;border-radius:10px}
+#pm .life b{font-family:"Kaisei Opti",serif;font-size:15.5px}
+#pm .life small{display:block;font-size:11.5px;color:var(--wood)}
+#pm .life p{font-size:13.5px;line-height:1.8;margin:2px 0 0}
+#pm .tri{padding:14px 18px;background:#eef2e6;border-radius:10px;font-size:14px}
+#pm .quiz p{font-weight:700}
+#pm .quiz .ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#pm .quiz button{font:500 14px "Zen Maru Gothic",sans-serif;padding:8px 18px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);cursor:pointer}
+#pm .quiz button.ok{background:var(--grn);border-color:var(--grn);color:#fff}
+#pm .quiz button.ng{opacity:.45}
+#pm .quiz .res{margin-top:8px;font-weight:700;color:var(--grn);min-height:1.9em}
+#pm .bt{margin:26px 40px 34px;display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:12px;background:#fff1d6;border:1px dashed var(--ver);cursor:pointer;text-align:left;font:inherit;width:calc(100% - 80px)}
+#pm .bt img{width:62px;height:62px;object-fit:contain;flex:none}
+#pm .bt small{display:block;font-size:12px;color:var(--ver);letter-spacing:.1em}
+#pm .bt b{font-family:"Kaisei Opti",serif;font-size:17px}
+#pm .bt span{font-size:13.5px}
+/* ── お知らせ・小物 ── */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.rv.on{opacity:1;transform:none}
+.totop{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;width:50px;height:50px;border-radius:50%;background:var(--card);border:1.5px solid var(--ink);display:grid;place-items:center;text-decoration:none;font-size:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.totop.on{opacity:1;pointer-events:auto}
+/* ── スマホ ── */
+@media(max-width:860px){
+ :root{--hd:54px}
+ #hd{padding:0 14px;gap:10px}
+ #hd .ttl{display:none}
+ #hd nav a{padding:6px 8px;font-size:12px}
+ #hd nav a:not(.you):not(.rl){display:none}
+ #kv{height:auto;min-height:100svh;display:flex;flex-direction:column}
+ .kvt{position:relative;left:auto;top:auto;transform:none;width:auto;padding:calc(var(--hd) + 28px) 20px 0}
+ .kvt h1{font-size:clamp(36px,11vw,52px)}
+ .kvt .lead{font-size:14px}
+ .kvpic{position:relative;left:auto;bottom:auto;transform:none;width:230vw;margin-top:-6vw;animation:pan 16s ease-in-out 1.6s infinite alternate}
+ @keyframes pan{from{transform:translateX(0)}to{transform:translateX(-130vw)}}
+ .lamp{width:9%}
+ section.blk{padding:80px 18px}
+ .intro{grid-template-columns:1fr}
+ .facts{grid-template-columns:1fr 1fr 1fr;gap:8px}
+ .fact b{font-size:24px}
+ .fact span{font-size:11.5px;line-height:1.6}
+ .thread,.flame{left:26px}
+ .prs{grid-template-columns:1fr;column-gap:0;padding-left:44px}
+ .pc,.pc:nth-child(even){margin:0 0 34px;transform:none;grid-template-columns:104px 1fr;padding:14px 14px 14px 8px}
+ .pc::after,.pc:nth-child(even)::after{left:-38px;right:auto;width:36px}
+ .pc .fig{height:160px;margin-top:-44px}
+ .pc h3{font-size:18px}
+ .pc .one{font-size:13.5px}
+ .era{margin:50px 0 34px;padding-left:44px;align-items:flex-start;text-align:left}
+ .medal{width:110px}
+ .tl::before{left:84px}.tl li{grid-template-columns:72px 1fr;gap:28px}.tl li::before{left:78px}.tl .y{font-size:13px}
+ .youbox{grid-template-columns:1fr;text-align:center}
+ .youfig{height:330px}
+ .ideas{grid-template-columns:1fr}
+ #pm{padding:8px}
+ #pm .top{grid-template-columns:1fr;padding:56px 20px 6px;text-align:center}
+ #pm .fig{height:300px}
+ #pm .meta{justify-content:center}
+ #pm .sec{padding:4px 20px 0}
+ #pm .life{grid-template-columns:1fr}
+ #pm .bt{margin:22px 20px 26px;width:calc(100% - 40px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pc{filter:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hd">
+ <a class="back" href="../" aria-label="バイブルドライブのトップへ"><b>Bible Drive</b><span>特別版</span></a>
+ <span class="ttl">ボランティアで見る聖書</span>
+ <nav>
+  <a href="#intro">はじめに</a><a class="rl" href="#relay">リレー</a><a href="#history">年表</a><a class="you" href="#you">あなたの番</a>
+ </nav>
+</header>
+<main>
+<section id="kv">
+ <div class="kvt">
+  <div class="pre"><i></i>BIBLE DRIVE 特別版<i></i></div>
+  <h1><span>ボランティアで</span><span>見る<span class="r">聖書</span></span></h1>
+  <div class="sub">手と手のリレー<span class="en">A Relay of Open Hands</span></div>
+  <p class="lead"><span class="nb">落ち穂を残した畑の持ち主から、</span><span class="nb">戦場の看護師、</span><span class="nb">明治の孤児院、</span><span class="nb">そして今のボランティアまで。</span><br><span class="nb">2000年のあいだ、</span><span class="nb">ひとつの灯りが</span><span class="nb">手から手へわたされてきました。</span></p>
+  <a class="go" href="#relay">リレーをたどる<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+ </div>
+ <div class="kvpic" aria-hidden="true">
+  <img src="img/kv.webp" alt="" width="1536" height="1024" fetchpriority="high">
+  <span class="lamp" style="left:15.9%;top:65%;--i:0"></span>
+  <span class="lamp" style="left:31.9%;top:70.7%;--i:1"></span>
+  <span class="lamp" style="left:49.9%;top:72.9%;--i:2"></span>
+  <span class="lamp" style="left:65.1%;top:75.8%;--i:3"></span>
+  <span class="lamp" style="left:82%;top:69.9%;--i:4"></span>
+  <span class="newfire"></span>
+ </div>
+</section>
+
+<section class="blk" id="intro">
+ <div class="sh rv"><span class="en">Prologue</span><h2>ボランティアって、<wbr>どこから来たの？</h2><div class="stitch"></div></div>
+ <div class="intro">
+  <div class="tagcard rv">
+   <span class="big">voluntas</span>
+   <h3>「自分から、すすんで」</h3>
+   <p>ボランティア（volunteer）は、ラテン語の「ウォルンタス（自分の意志）」から生まれたことばです。だれかに言われたからではなく、自分の心が動いて、だれかのために手をさしだすこと。</p>
+   <p style="margin-top:10px">聖書には、その「心が動く」ことがくり返し描かれています。倒れた人を見て「かわいそうに思い」近よったサマリア人。弟子たちの足を洗ったイエス。この図鑑は、そのバトンを受けとった人たちの物語です。</p>
+  </div>
+  <div class="rv">
+   <div class="verse"><q>自分を愛するようにあなたの隣り人を愛せよ。</q><small>マルコによる福音書12章31節（口語訳）</small></div>
+   <div class="verse" style="margin-top:16px"><q>互に重荷を負い合いなさい。</q><small>ガラテヤ人への手紙6章2節（口語訳）</small></div>
+  </div>
+ </div>
+ <div class="facts rv">
+  <div class="fact"><b>369<small>年</small></b><span>世界で最初といわれる病院「バシリアス」ができはじめる</span></div>
+  <div class="fact"><b>1863<small>年</small></b><span>敵も味方も助ける「赤十字」が生まれる</span></div>
+  <div class="fact"><b>137<small>万人</small></b><span>1995年、阪神・淡路大震災の1年間で活動したボランティア（延べ）</span></div>
+ </div>
+</section>
+
+<section class="blk" id="relay">
+ <div class="sh rv"><span class="en">The Relay</span><h2>手から手へ、<wbr>2000年のリレー</h2><p>下へ進むと、縫い糸の上を灯りが進み、灯りが届いた人に色がともります。人物を押すと、くわしい紹介がひらきます。</p><div class="stitch"></div></div>
+ <div class="track" id="track"><div class="thread"><div class="done" id="done"></div></div><div class="flame" id="flame" aria-hidden="true"><i></i><b></b><s></s></div><div id="eras"></div></div>
+</section>
+
+<section class="blk" id="history">
+ <div class="sh rv"><span class="en">Timeline</span><h2>年表でふりかえる</h2><div class="stitch"></div></div>
+ <ol class="tl" id="tl"></ol>
+</section>
+
+<section class="blk" id="you">
+ <div class="sh rv"><span class="en">Your Turn</span><div class="stitch"></div></div>
+ <div class="youbox rv">
+  <div class="youfig"><img src="img/p_you.webp" alt="オレンジのビブスを着て、灯りを持って手をさしだす若いボランティア" loading="lazy"><span class="halo"></span></div>
+  <div class="youtx">
+   <h2>つぎの灯りは、<wbr>あなたの手に。</h2>
+   <p>ボアズの麦畑から2000年。灯りはたくさんの手をわたって、いま、ここまで来ました。大きなことでなくてかまいません。目の前のひとりに気づくこと。それが、つぎのリレーの始まりです。</p>
+   <button class="take" id="take" type="button"><i></i>灯りを受けとる</button>
+  </div>
+ </div>
+ <div class="ideas" id="ideas">
+  <div class="idea"><b>気づく・聞く</b><p>元気のない友だちや、ひとり暮らしのおとなりさんに、声をかけてみる。話を聞くことも、りっぱな「となり人」です。</p></div>
+  <div class="idea"><b>まちの中で</b><p>地域の清掃、子ども食堂、フードバンク。市町村の「社会福祉協議会」には、近くのボランティアの情報が集まっています。</p></div>
+  <div class="idea"><b>届ける</b><p>募金や寄付、使わなくなった物を役立てる。遠くの人の暮らしを支える、パウロの時代からの方法です。</p></div>
+  <div class="idea"><b>災害のとき</b><p>被災地のボランティアは、まず現地の「災害ボランティアセンター」の募集を確かめて。安全と準備がいちばん大切です。</p></div>
+  <div class="idea"><b>得意をいかす</b><p>楽器、絵、外国語、パソコン。自分の得意が、だれかの助けになる場所が、きっとあります。</p></div>
+  <div class="idea"><b>祈る</b><p>すぐに動けないときも、だれかのために祈ることはできます。多くの人の働きは、祈りから始まりました。</p></div>
+ </div>
+ <div class="verse lastv rv"><q>わたしの兄弟であるこれらの最も小さい者のひとりにしたのは、すなわち、わたしにしたのである。</q><small>マタイによる福音書25章40節（口語訳）</small></div>
+</section>
+</main>
+<footer>
+ <div class="lg">Bible Drive · A Relay of Open Hands</div>
+ <nav><a href="../">バイブルドライブのトップ</a><a href="../people/">偉人で見る聖書</a><a href="../heritage/">世界遺産で見る聖書</a><a href="https://galyea2.github.io/bible-zukan/" target="_blank" rel="noopener">聖書図鑑 ↗</a></nav>
+ <p>聖書のことばは口語訳（1955年）から引用しています。年や数は資料によって幅があるため「ごろ」「およそ」と書き、伝承によるものは「伝えられる」と書きました。人物の絵は、資料をもとにChatGPTで作った切り絵風のイラストで、実際の姿とはちがいます。</p>
+</footer>
+<a class="totop" id="totop" href="#kv" aria-label="いちばん上へ">↑</a>
+<div id="pm" role="dialog" aria-modal="true" aria-label="人物の紹介"><div class="box" id="pbox"></div></div>
+<script>window.VL_HASCH=['c1','c2','c3','c4','c5','c6'];</script>
+<script src="data.js?v=1"></script>
+<script src="detail.js?v=1"></script>
+<script>
+(function(){
+var E=window.VL_ERAS,P=window.VL_PEOPLE,D=window.VL_DETAIL,H=window.VL_HISTORY,byId={};P.forEach(function(p){byId[p.id]=p});
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,HASCH=window.VL_HASCH||[];
+var ROM=['I','II','III','IV','V','VI'],COL=['#c4553a','#8a5a36','#34507a','#4d7257','#a3473f','#d08a2a'];
+function img(id){return 'img/p_'+id+'.webp'}
+/* ── リレー ── */
+var h='';E.forEach(function(e,i){
+ h+='<div class="era rv" id="'+e.id+'"><div class="medal">'+(HASCH.indexOf(e.id)>=0?'<img src="img/ch_'+e.id+'.webp" alt="" loading="lazy">':'<span class="n">'+ROM[i]+'</span>')+'</div><div class="no">Chapter '+ROM[i]+' · '+e.en+'</div><h2>'+e.ja+'</h2><span class="yr">'+e.yr+'</span><p>'+e.txt+'</p></div>';
+ var ps=P.filter(function(p){return p.era===i});
+ if(ps.length)h+='<div class="prs">'+ps.map(function(p){return '<article class="pc rv" data-id="'+p.id+'"><div class="fig"><img src="'+img(p.id)+'" alt="'+p.n+'" loading="lazy"></div><div class="tx"><div class="yr">'+p.yr+'</div><h3>'+p.n+'</h3><div class="enn">'+p.en+'</div><p class="one">'+p.one+'</p><span class="more">くわしく</span></div><button class="btn" aria-label="'+p.n+'のくわしい紹介をひらく"></button></article>'}).join('')+'</div>';
+});
+document.getElementById('eras').innerHTML=h;
+/* ── 年表 ── */
+var th='',lc=-1;H.slice().sort(function(a,b){return a.c-b.c}).forEach(function(x){
+ if(x.c!==lc){lc=x.c;th+='<li class="ch" style="--c:'+COL[x.c]+'"><span class="y">'+ROM[x.c]+'</span><span class="t"><b>'+E[x.c].ja+'</b></span></li>'}
+ th+='<li style="--c:'+COL[x.c]+'"><span class="y">'+x.y+'</span><span class="t">'+x.t+(x.p.length?'<br>'+x.p.map(function(id){return '<a href="#p/'+id+'">'+byId[id].n+'</a>'}).join(''):'')+'</span></li>'});
+document.getElementById('tl').innerHTML=th;
+/* ── 灯りが縫い糸の上を進む ── */
+var track=document.getElementById('track'),flame=document.getElementById('flame'),done=document.getElementById('done'),cards=[].slice.call(document.querySelectorAll('.pc')),meds=[].slice.call(document.querySelectorAll('.medal'));
+function tick(){var r=track.getBoundingClientRect(),y=innerHeight*.55-r.top,f=Math.max(0,Math.min(r.height,y));
+ flame.style.transform='translateY('+f.toFixed(0)+'px)';done.style.height=f.toFixed(0)+'px';
+ cards.forEach(function(c){var cr=c.getBoundingClientRect();if(cr.top+cr.height*.4<innerHeight*.58)c.classList.add('lit')});
+ document.getElementById('totop').classList.toggle('on',scrollY>innerHeight)}
+var tk=false;addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tick();tk=false})}},{passive:true});addEventListener('resize',tick);tick();
+if(RM)cards.forEach(function(c){c.classList.add('lit')});
+/* ── 表紙の灯りの粒（灯りから灯りへ） ── */
+(function(){var pic=document.querySelector('.kvpic'),L=[[15.9,65],[31.9,70.7],[49.9,72.9],[65.1,75.8],[82,69.9],[93.6,72]];
+ for(var i=0;i<5;i++){var s=document.createElement('span');s.className='spark';var a=L[i],b=L[i+1];s.style.left=a[0]+'%';s.style.top=(a[1]-4)+'%';
+  var w=pic.clientWidth,hh=pic.clientHeight,dx=(b[0]-a[0])/100*w,dy=(b[1]-a[1])/100*hh;
+  s.style.offsetPath='path("M0,0 C'+(dx*.3).toFixed(0)+','+(-hh*.07).toFixed(0)+' '+(dx*.7).toFixed(0)+','+(dy-hh*.07).toFixed(0)+' '+dx.toFixed(0)+','+dy.toFixed(0)+'")';
+  s.style.animationDelay=(i+.35)+'s';pic.appendChild(s)}})();
+/* ── モーダル ── */
+var pm=document.getElementById('pm'),box=document.getElementById('pbox'),last=null;
+function nextOf(id){var d=D[id];return d&&d.baton?d.baton:null}
+function openP(id){var p=byId[id],d=D[id];if(!p||!d)return;last=document.activeElement;
+ var e=E[p.era],b=d.baton,bp=b&&byId[b[0]];
+ var hh='<button class="x" aria-label="閉じる">×</button><div class="top"><div class="fig"><img src="'+img(id)+'" alt="'+p.n+'"></div><div><div class="era-t">CHAPTER '+ROM[p.era]+' · '+e.ja+'</div><h2>'+p.n+'</h2><div class="enn">'+p.en+'</div><div class="meta"><span>'+p.yr+'</span>'+(d.place?'<span>'+d.place+'</span>':'')+'</div><p class="one">'+p.one+'</p>'+(d.q?'<div class="q"><q>'+d.q+'</q><small>'+d.qr+'</small></div>':'')+'</div></div>';
+ hh+='<div class="sec"><h4><span class="en">Story</span>どんな人？</h4>'+d.intro.map(function(t){return '<p>'+t+'</p>'}).join('')+'</div>';
+ hh+='<div class="sec"><h4><span class="en">Life</span>あゆみ</h4><ul class="life">'+d.life.map(function(l){return '<li><small>'+l[2]+'</small><b>'+l[0]+'</b><p>'+l[1]+'</p></li>'}).join('')+'</ul></div>';
+ hh+='<div class="sec"><h4><span class="en">Trivia</span>まめ知識</h4><div class="tri">'+d.tri+'</div></div>';
+ var ord=d.quiz[1].map(function(c,i){return [Math.random(),i]}).sort(function(a,b){return a[0]-b[0]}).map(function(a){return a[1]});
+ hh+='<div class="sec quiz"><h4><span class="en">Quiz</span>クイズ</h4><p>'+d.quiz[0]+'</p><div class="ch">'+ord.map(function(i){return '<button data-q="'+i+'">'+d.quiz[1][i]+'</button>'}).join('')+'</div><div class="res"></div></div>';
+ if(b)hh+='<button class="bt" data-go="'+b[0]+'">'+(bp?'<img src="'+img(b[0])+'" alt="">':'<img src="img/p_you.webp" alt="">')+'<span><small>BATON → つぎの人へ</small><b>'+(bp?bp.n:'あなた')+'</b><br><span>'+b[1]+'</span></span></button>';
+ box.innerHTML=hh;pm.classList.add('on');pm.scrollTop=0;document.body.style.overflow='hidden';box.querySelector('.x').focus();
+ box.querySelectorAll('[data-q]').forEach(function(bt){bt.onclick=function(){var ok=+bt.getAttribute('data-q')===d.quiz[2];box.querySelectorAll('[data-q]').forEach(function(y){y.classList.add(+y.getAttribute('data-q')===d.quiz[2]?'ok':'ng')});box.querySelector('.res').textContent=ok?'せいかい！':'答えは「'+d.quiz[1][d.quiz[2]]+'」でした'}})}
+function closeP(){pm.classList.remove('on');document.body.style.overflow='';if(last&&last.focus)last.focus()}
+document.addEventListener('click',function(ev){var c=ev.target.closest('.pc');if(c&&!pm.contains(c)){location.hash='#p/'+c.getAttribute('data-id')}});
+pm.addEventListener('click',function(ev){var g=ev.target.closest('[data-go]');if(g){var id=g.getAttribute('data-go');if(id==='you'){history.replaceState(null,'',location.pathname);closeP();document.getElementById('you').scrollIntoView({behavior:RM?'auto':'smooth'})}else location.hash='#p/'+id;return}
+ if(ev.target===pm||ev.target.closest('.x')){history.replaceState(null,'',location.pathname);closeP()}});
+addEventListener('keydown',function(ev){if(ev.key==='Escape'&&pm.classList.contains('on')){history.replaceState(null,'',location.pathname);closeP()}});
+function route(){var hs=location.hash;if(hs.indexOf('#p/')===0)openP(hs.slice(3));else if(pm.classList.contains('on'))closeP()}
+addEventListener('hashchange',route);route();
+/* ── あなたの番：灯りを受けとる ── */
+document.getElementById('take').onclick=function(){var you=document.getElementById('you'),fig=you.querySelector('.youfig'),r=fig.getBoundingClientRect(),tx=r.left+r.width*.7,ty=r.top+r.height*.31;
+ if(RM){you.classList.add('got');return}
+ var f=document.createElement('div');f.className='fly';document.body.appendChild(f);
+ var sx=innerWidth/2,sy=-40;f.animate([{left:sx+'px',top:sy+'px',transform:'scale(.6)'},{left:(sx+tx)/2-120+'px',top:ty-180+'px',transform:'scale(1.3)'},{left:tx+'px',top:ty+'px',transform:'scale(.7)'}],{duration:1300,easing:'cubic-bezier(.3,.1,.3,1)',fill:'forwards'}).onfinish=function(){f.remove();you.classList.add('got')}};
+/* ── 見えたら浮かぶ ── */
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
