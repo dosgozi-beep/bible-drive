@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ボランティアで見る聖書 | バイブルドライブ</title>
+<title>聖書を通してみるボランティアの歴史 | バイブルドライブ</title>
 <meta name="description" content="聖書の「となり人」から、病院のはじまり、赤十字、日本の福祉の源流、そして今のボランティアまで。2000年の「手と手のリレー」を30人でたどる図鑑。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ボランティアで見る聖書 | バイブルドライブ">
+<meta property="og:title" content="聖書を通してみるボランティアの歴史 | バイブルドライブ">
 <meta property="og:description" content="手と手のリレー。2000年の「となり人」たちを30人でたどる図鑑。">
 <meta property="og:url" content="https://dosgozi-beep.github.io/bible-drive/volunteer/">
 <meta property="og:image" content="https://dosgozi-beep.github.io/bible-drive/volunteer/img/kv.webp">
@@ -300,7 +300,7 @@ body.touring .totop{display:none}
  #hd nav a.rl{display:none}
  #kv{height:auto;min-height:100svh;display:flex;flex-direction:column}
  .kvt{position:relative;left:auto;top:auto;transform:none;width:auto;padding:calc(var(--hd) + 28px) 20px 0}
- .kvt h1{font-size:clamp(36px,11vw,52px)}
+ .kvt h1{font-size:clamp(28px,9.2vw,46px)}
  .kvt .lead{font-size:14px}
  .kvpic{position:relative;left:auto;bottom:auto;transform:none;width:200vw;margin-top:-36vw;animation:pan 16s ease-in-out 1.6s infinite alternate}
  @keyframes pan{from{transform:translateX(0)}to{transform:translateX(-100vw)}}
@@ -339,7 +339,7 @@ body.touring .totop{display:none}
 <div id="op" hidden><div class="in"><span class="glow"></span><img class="hands" src="img/lamp_hands.webp" alt="" width="560" height="477"><p><span>ひとつの灯りが、</span><span>手から手へ。</span></p><small>A Relay of Open Hands</small></div><button class="skip" type="button">SKIP</button></div>
 <header id="hd">
  <a class="back" href="../" aria-label="バイブルドライブのトップへ"><b>Bible Drive</b><span>特別版</span></a>
- <span class="ttl">ボランティアで見る聖書</span>
+ <span class="ttl">聖書を通してみるボランティアの歴史</span>
  <nav>
   <a href="#intro">はじめに</a><a class="rl" href="#relay">リレー</a><a href="#history">年表</a><a class="navtour" href="#tour" data-tour>音声ツアー</a><a class="you" href="#you">あなたの番</a>
  </nav>
@@ -348,7 +348,7 @@ body.touring .totop{display:none}
 <section id="kv">
  <div class="kvt">
   <div class="pre"><i></i>BIBLE DRIVE 特別版<i></i></div>
-  <h1><span>ボランティアで</span><span>見る<span class="r">聖書</span></span></h1>
+  <h1><span><span class="r">聖書</span>を通してみる</span><span>ボランティアの歴史</span></h1>
   <div class="sub">手と手のリレー<span class="en">A Relay of Open Hands</span></div>
   <p class="lead"><span class="nb">落ち穂を残した畑の持ち主から、</span><span class="nb">戦場の看護師、</span><span class="nb">明治の孤児院、</span><span class="nb">そして今のボランティアまで。</span><br><span class="nb">2000年のあいだ、</span><span class="nb">ひとつの灯りが</span><span class="nb">手から手へわたされてきました。</span></p>
   <div class="btns"><button class="tourbtn" data-tour type="button"><span class="st"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="bd"><b>音声ツアーで聞く（約7分）</b><small>Audio Tour · 案内人と灯りをたどる</small></span></button>
@@ -510,13 +510,13 @@ document.getElementById('take').onclick=function(){var you=document.getElementBy
    var g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*5);g.addColorStop(0,'rgba(255,240,190,'+(.9*al)+')');g.addColorStop(.35,'rgba(255,190,90,'+(.45*al)+')');g.addColorStop(1,'rgba(255,150,60,0)');cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r*5,0,7);cx.fill()}}
  f()})();
 /* ── 音声ツアー ── */
-var TR=window.TR={a:null,marks:null,i:-1},TOUR=window.TOUR||[],MV='?v=1';
+var TR=window.TR={a:null,marks:null,i:-1},TOUR=window.TOUR||[],MV='?v=2';
 var ICP='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',ICL='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
 document.addEventListener('click',function(e){var c=e.target.closest('[data-tour]');if(!c)return;e.preventDefault();tourStart()});
 function tourClear(){document.querySelectorAll('.tourhl').forEach(function(r){r.classList.remove('tourhl')})}
 function tourStop(){if(TR.a){TR.a.pause();TR.a=null}TR.i=-1;var b=document.getElementById('tourbar');if(b)b.remove();tourClear();document.body.classList.remove('touring')}
 function barH(){var b=document.getElementById('tourbar');return b?b.offsetHeight+30:110}
-function tourGo(j){var tg=TOUR[j][0],act=TOUR[j][1],el=null,hl=null,nm='ボランティアで見る聖書',off=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hd'))||60)+16,y=null;tourClear();
+function tourGo(j){var tg=TOUR[j][0],act=TOUR[j][1],el=null,hl=null,nm='聖書を通してみるボランティアの歴史',off=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hd'))||60)+16,y=null;tourClear();
  if(tg==='top'){el=document.getElementById('kv');y=0}
  else if(/^c\d$/.test(tg)){el=document.getElementById(tg);hl=el;var k=+tg.slice(1)-1;if(E[k])nm='第'+(k+1)+'章　'+E[k].ja}
  else if(tg==='you'){el=document.getElementById('you');nm='あなたの番';var yf=el.querySelector('.youfig');
@@ -530,7 +530,7 @@ function tourGo(j){var tg=TOUR[j][0],act=TOUR[j][1],el=null,hl=null,nm='ボラ�
    if(Math.abs(yy-scrollY)>8)window.scrollTo({top:Math.max(0,yy),behavior:RM?'auto':'smooth'})};sc();[900,1900].forEach(function(ms){setTimeout(function(){if(TR.i===j)sc()},ms)})}
  var bar=document.getElementById('tourbar');if(bar){bar.querySelector('.tt b').textContent=nm;bar.querySelector('.stub b').textContent=(j<9?'0':'')+(j+1)}}
 function tourStart(){tourStop();if(pm.classList.contains('on')){history.replaceState(null,'',location.pathname);closeP()}document.body.classList.add('touring');var bar=document.createElement('div');bar.id='tourbar';bar.setAttribute('role','region');bar.setAttribute('aria-label','音声ツアー');
- bar.innerHTML='<div class="stub"><small>STATION</small><b>01</b><small>of '+TOUR.length+'</small></div><div class="main"><button class="tp" aria-label="一時停止">'+ICP+'</button><div class="tt"><small>AUDIO TOUR · 手と手のリレー</small><b>ボランティアで見る聖書</b><div class="tb"><i></i><em></em></div></div><button class="sp" aria-label="話す速さ">×1.0</button><button class="tx" aria-label="ツアーを終える">×</button></div>';document.body.appendChild(bar);
+ bar.innerHTML='<div class="stub"><small>STATION</small><b>01</b><small>of '+TOUR.length+'</small></div><div class="main"><button class="tp" aria-label="一時停止">'+ICP+'</button><div class="tt"><small>AUDIO TOUR · 手と手のリレー</small><b>聖書を通してみるボランティアの歴史</b><div class="tb"><i></i><em></em></div></div><button class="sp" aria-label="話す速さ">×1.0</button><button class="tx" aria-label="ツアーを終える">×</button></div>';document.body.appendChild(bar);
  var a=TR.pre||new Audio();TR.pre=null;a.preload='auto';TR.a=a;TR.user=1;(TR.mk?Promise.resolve(TR.mk):fetch('media/voice_tour.json'+MV).then(function(r){return r.json()})).then(function(m){TR.marks=TR.mk=m});
  var tp=bar.querySelector('.tp'),bi=bar.querySelector('.tb i'),be=bar.querySelector('.tb em'),spb=bar.querySelector('.sp'),SPS=[1,1.25,1.5,.75],rate=1;
  try{rate=+localStorage.getItem('vl-rate')||1}catch(e){}if(SPS.indexOf(rate)<0)rate=1;
