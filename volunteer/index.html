@@ -362,7 +362,7 @@ var ROM=['I','II','III','IV','V','VI'],COL=['#c4553a','#8a5a36','#34507a','#4d72
 function img(id){return 'img/p_'+id+'.webp'}
 /* ── リレー ── */
 var h='';E.forEach(function(e,i){
- h+='<div class="era rv" id="'+e.id+'"><div class="medal">'+(HASCH.indexOf(e.id)>=0?'<img src="img/ch_'+e.id+'.webp" alt="" loading="lazy">':'<span class="n">'+ROM[i]+'</span>')+'</div><div class="no">Chapter '+ROM[i]+' · '+e.en+'</div><h2>'+e.ja+'</h2><span class="yr">'+e.yr+'</span><p>'+e.txt+'</p></div>';
+ h+='<div class="era rv" id="'+e.id+'"><div class="medal">'+(HASCH.indexOf(e.id)>=0?'<img src="img/ch_'+e.id+'.webp?v=2" alt="" loading="lazy">':'<span class="n">'+ROM[i]+'</span>')+'</div><div class="no">Chapter '+ROM[i]+' · '+e.en+'</div><h2>'+e.ja+'</h2><span class="yr">'+e.yr+'</span><p>'+e.txt+'</p></div>';
  var ps=P.filter(function(p){return p.era===i});
  if(ps.length)h+='<div class="prs">'+ps.map(function(p){return '<article class="pc rv" data-id="'+p.id+'"><div class="fig"><img src="'+img(p.id)+'" alt="'+p.n+'" loading="lazy"></div><div class="tx"><div class="yr">'+p.yr+'</div><h3>'+p.n+'</h3><div class="enn">'+p.en+'</div><p class="one">'+p.one+'</p><span class="more">くわしく</span></div><button class="btn" aria-label="'+p.n+'のくわしい紹介をひらく"></button></article>'}).join('')+'</div>';
 });
