@@ -255,6 +255,18 @@ footer p{max-width:760px;margin:10px auto 0;line-height:1.95;color:#d8c6a2}
 .cue i::after{content:"";position:absolute;left:50%;top:0;width:10px;height:15px;margin-left:-5px;background:url(img/hands_clasp.webp) center/contain no-repeat;width:22px;height:18px;margin-left:-11px;filter:drop-shadow(0 0 6px #ffd36b);animation:cuedrop 2.2s ease-in-out infinite}
 @keyframes cuedrop{0%{transform:translateY(-6px);opacity:0}25%{opacity:1}80%{opacity:1}100%{transform:translateY(32px);opacity:0}}
 @media(max-width:860px){.seal{display:none}.cue{display:none}}
+/* ── 表紙すぐ下の解説動画 ── */
+#film{position:relative;padding:80px 5vw 90px;background:radial-gradient(ellipse 80% 70% at 50% 40%,#3d2615 0,#1e130b 70%);color:#f3e2c2;overflow:hidden}
+#film::before{content:"";position:absolute;inset:0;background:var(--grain);opacity:.35;pointer-events:none}
+#film .fin{position:relative;max-width:1040px;margin:0 auto;text-align:center}
+#film .fhd .en{display:block;font-size:20px;color:var(--gold);letter-spacing:.1em}
+#film .fhd h2{font-size:clamp(26px,3.2vw,40px);letter-spacing:.1em;line-height:1.4;color:#fff3dc}
+#film .fhd p{margin:10px auto 26px;max-width:620px;color:#d9c39a;font-size:15px}
+#film .fv{position:relative;border-radius:14px;padding:10px;background:#f6e7c8;box-shadow:0 0 0 1px #e8b04a55,0 40px 80px -30px #000,0 0 120px -20px #e8b04a55}
+#film video{display:block;width:100%;aspect-ratio:16/9;border-radius:8px;background:#120b06}
+#film .fch{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+#film .fch button:hover{background:#e8b04a33}
+#film .fch button{font:inherit;background:none;cursor:pointer;font-size:12.5px;padding:4px 12px;border:1px solid #e8b04a66;border-radius:999px;color:#e8d3ad}
 /* ── 起源：かたちの変化 ── */
 .shift{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;max-width:1080px;margin:56px auto 0}
 .shift .st{padding:22px 18px 20px;text-align:center;background:var(--grain),var(--card);border-radius:14px;box-shadow:0 18px 34px -26px #5a3a1a}
@@ -298,6 +310,7 @@ footer p{max-width:760px;margin:10px auto 0;line-height:1.95;color:#d8c6a2}
 /* ── 音声ツアー ── */
 .kvt .btns{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 16px;margin-top:18px;animation-delay:.9s}
 .kvt .btns .go{margin-top:0}
+.kvt .btns .go.film{background:#3b2a1e;color:#fff3dc}
 .tourbtn{display:inline-flex;align-items:stretch;padding:0;border:0;background:none;cursor:pointer;font-family:inherit;color:var(--ink);filter:drop-shadow(0 8px 14px #5a3a1a40);transition:transform .25s}
 .tourbtn:hover{transform:translateY(-2px) rotate(-1deg)}
 .tourbtn .st{position:relative;display:grid;place-items:center;width:52px;background:radial-gradient(circle at 50% 60%,#ffd36b,#ef8a2a 60%,#c4553a);color:#fff7ea;border-radius:8px 0 0 8px;-webkit-mask:radial-gradient(circle 4px at 100% 8px,#0000 98%,#000) 0 0/100% 16px;mask:radial-gradient(circle 4px at 100% 8px,#0000 98%,#000) 0 0/100% 16px}
@@ -381,7 +394,7 @@ body.touring .totop{display:none}
  <a class="back" href="../" aria-label="バイブルドライブのトップへ"><b>Bible Drive</b><span>特別版</span></a>
  <span class="ttl">聖書を通してみるボランティアの歴史</span>
  <nav>
-  <a href="#intro">起源</a><a href="#principles">四つの原則</a><a class="rl" href="#relay">リレー</a><a href="#history">年表</a><a href="#movies">動画</a><a class="navtour" href="#tour" data-tour>音声ツアー</a><a class="you" href="#you">あなたの番</a>
+  <a href="#intro">起源</a><a href="#principles">四つの原則</a><a class="rl" href="#relay">リレー</a><a href="#history">年表</a><a href="#film">解説動画</a><a class="navtour" href="#tour" data-tour>音声ツアー</a><a class="you" href="#you">あなたの番</a>
  </nav>
 </header>
 <main>
@@ -392,6 +405,7 @@ body.touring .totop{display:none}
   <div class="sub"><img class="subic" src="img/hands_clasp.webp" alt="" width="520" height="409">手を取り合う<span class="en">Hand in Hand ― 2000 years of open hands</span></div>
   <p class="lead"><span class="nb">落ち穂を残した畑の持ち主から、</span><span class="nb">戦場の看護師、</span><span class="nb">明治の孤児院、</span><span class="nb">そして今のボランティアまで。</span><br><span class="nb">2000年のあいだ、</span><span class="nb">だれかの手を取った人たちの</span><span class="nb">手と手のつながりです。</span></p>
   <div class="btns"><button class="tourbtn" data-tour type="button"><span class="st"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="bd"><b>音声ツアーで聞く（約7分）</b><small>Audio Tour · 案内人と手のリレーをたどる</small></span></button>
+  <a class="go film" href="#film">▶ 解説動画（3分44秒）</a>
   <a class="go" href="#relay">リレーをたどる<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
  </div>
  <div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="sc" d="M60,60 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs><text><textPath href="#sc">HAND IN HAND · THIRTY LIVES · TWO THOUSAND YEARS ·</textPath></text></svg><img src="img/hands_circle.webp" alt="" width="560" height="557"></div>
@@ -405,6 +419,14 @@ body.touring .totop{display:none}
   <span class="lamp" style="left:82%;top:69.9%;--i:4"></span>
   <span class="newfire"></span>
   <span class="warm"></span><canvas class="embers"></canvas>
+ </div>
+</section>
+
+<section id="film">
+ <div class="fin rv">
+  <div class="fhd"><span class="en">Film · 3:44</span><h2>ボランティアは、<wbr>どのように生まれたのか</h2><p>ことば・考え方・出来事の三つから、2000年の歩みを約3分半でたどる解説動画です。</p></div>
+  <div class="fv"><video controls preload="metadata" playsinline poster="media/origin_poster.jpg?v=2" src="media/origin.mp4"></video></div>
+  <div class="fch"><button type="button" data-t="11.5">1 ことば</button><button type="button" data-t="30.2">2 考え方の源流</button><button type="button" data-t="70.0">3 1617年</button><button type="button" data-t="86.4">4 19世紀</button><button type="button" data-t="119.6">5 日本</button><button type="button" data-t="144.6">6 1995年</button><button type="button" data-t="168.2">7 四つの原則</button></div>
  </div>
 </section>
 
@@ -467,13 +489,6 @@ body.touring .totop{display:none}
  <ol class="tl" id="tl"></ol>
 </section>
 
-<section class="blk" id="movies">
- <div class="sh rv"><span class="en">Movies</span><h2>動画で見る</h2><div class="stitch"></div></div>
- <div class="mv">
-  <figure class="rv"><video controls preload="none" playsinline poster="media/pv_poster.jpg?v=2" src="media/pv.mp4?v=2"></video><figcaption><b>PV　手を取り合った2000年</b><span>約1分40秒 ・ ナレーション：VOICEVOX 青山龍星</span></figcaption></figure>
-  <figure class="rv"><video controls preload="none" playsinline poster="media/origin_poster.jpg" src="media/origin.mp4"></video><figcaption><b>解説　ボランティアは、どのように生まれたのか</b><span>約3分40秒 ・ ことば、考え方、出来事から</span></figcaption></figure>
- </div>
-</section>
 
 <section class="blk" id="you">
  <div class="sh rv"><span class="en">Your Turn</span><div class="stitch"></div></div>
@@ -585,6 +600,8 @@ document.getElementById('take').onclick=function(){var you=document.getElementBy
   for(var i=P.length-1;i>=0;i--){var p=P[i];p.life++;p.x+=p.vx+Math.sin(p.life/22+p.ph)*.25;p.y+=p.vy;var t=p.life/p.max,al=t<.15?t/.15:1-(t-.15)/.85;if(t>=1){P.splice(i,1);continue}
    var g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*5);g.addColorStop(0,'rgba(255,240,190,'+(.9*al)+')');g.addColorStop(.35,'rgba(255,190,90,'+(.45*al)+')');g.addColorStop(1,'rgba(255,150,60,0)');cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r*5,0,7);cx.fill()}}
  f()})();
+/* ── 解説動画：章へ移動 ── */
+document.querySelectorAll('#film .fch button').forEach(function(b){b.onclick=function(){var v=document.querySelector('#film video');v.currentTime=+b.dataset.t;v.play()}});
 /* ── 音声ツアー ── */
 var TR=window.TR={a:null,marks:null,i:-1},TOUR=window.TOUR||[],MV='?v=4';
 var ICP='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',ICL='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
