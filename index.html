@@ -345,7 +345,7 @@ const ERAS=[
  {tag:'Vol.2',t:'新約聖書',rg:'イエス・キリストの誕生からパウロの手紙まで',cp:'出会った人の人生が、変わっていく',c:'#0f6b73',href:Z+'nt/',im:'nt',pop:'jesus'},
  {tag:'Vol.3',t:'国教化',rg:'西暦30年ごろ〜380年、ローマ帝国の宗教になるまで',cp:'迫害の中でも、信仰は手わたされた',c:'#c8663b',c2:'#a94f2a',href:Z+'ec/',im:'ec',pop:'constantine'},
  {tag:'Vol.4',t:'宗教改革',rg:'380年〜1563年、中世の教会から宗教改革まで',cp:'「聖書に立ち返ろう」という声が響く',c:'#7d5ea6',href:Z+'church/',im:'ref',pop:'luther'},
- {tag:'NEXT',t:'新大陸開拓',rg:'アメリカ誕生の歴史',cp:'Across the ocean, a new chapter begins.',c:'#5d6f86',soon:1,im:'nw'}
+ {tag:'Vol.5',t:'アメリカ開拓',rg:'1607年〜、新大陸に渡った信仰とアメリカ誕生',cp:'海をこえて、新しい章が始まる',c:'#5d6f86',c2:'#8a5a2b',href:Z+'america/',im:'am',pop:'bradford'}
 ];
 const eras=document.getElementById('eras');
 eras.innerHTML=ERAS.map(e=>{
@@ -516,5 +516,52 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&g.classList.contains('on'))e
 </div>
 <p class="cr">© ド図鑑ラボ ／ BIBLE DRIVE</p>
 </footer>
+
+<!-- 最新トピックのお知らせ -->
+<style>
+#news{position:fixed;inset:0;z-index:90;display:none;place-items:center;padding:20px;background:#05081dcc;backdrop-filter:blur(3px)}
+#news.on{display:grid;animation:nwBg .4s ease}
+@keyframes nwBg{from{opacity:0}}
+#news .card{position:relative;width:min(520px,100%);border-radius:20px;overflow:hidden;background:linear-gradient(170deg,#1a2366,#0b1034);border:1px solid #f1d48a88;box-shadow:0 30px 80px -20px #000,0 0 60px -10px #f1d48a55;color:#f3ead6;animation:nwIn .6s cubic-bezier(.2,1.3,.4,1)}
+@keyframes nwIn{from{opacity:0;transform:translateY(30px) scale(.94)}}
+#news .pic{position:relative;aspect-ratio:16/8;background:url(volunteer/img/kv.webp) 50% 78%/cover}
+#news .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 45%,#0b1034)}
+#news .pic img{position:absolute;left:50%;bottom:-18px;z-index:1;width:118px;translate:-50% 0;filter:drop-shadow(0 8px 14px #000a);animation:nwH 2.6s ease-in-out infinite}
+@keyframes nwH{50%{transform:scale(1.06) rotate(2deg)}}
+#news .rib{position:absolute;left:14px;top:14px;z-index:2;padding:5px 12px;border-radius:99px;background:#c4553a;color:#fff6dd;font:700 12px/1 "Zen Maru Gothic",sans-serif;letter-spacing:.12em;box-shadow:0 4px 12px #0006}
+#news .rib b{font:700 italic 14px/1 "Cormorant Garamond",serif;letter-spacing:.14em;margin-right:6px}
+#news .bd{padding:26px 26px 22px;text-align:center}
+#news .bd small{display:block;font:600 italic 14px/1 "Cormorant Garamond",serif;letter-spacing:.22em;color:#f1d48a}
+#news h2{margin:8px 0 6px;font:700 clamp(20px,5vw,25px)/1.45 "Kaisei Opti",serif;color:#fff6dd}
+#news .cp{margin:0 0 12px;color:#f1d48a;font:600 14px/1.6 "Kaisei Opti",serif;letter-spacing:.1em}
+#news ul{list-style:none;margin:0 auto 18px;padding:0;display:inline-flex;flex-direction:column;gap:5px;text-align:left;font-size:13.5px;line-height:1.6;color:#e6dcc4}
+#news li::before{content:"✦ ";color:#f1d48a}
+#news .bt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#news .bt a,#news .bt button{height:44px;padding:0 22px;border-radius:22px;font:700 14px "Zen Maru Gothic",sans-serif;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+#news .bt a{background:linear-gradient(#f6e3ae,#e2b85a);color:#2a1f0e;border:0;box-shadow:0 6px 18px -6px #f1d48aaa}
+#news .bt button{background:none;border:1px solid #f1d48a77;color:#f1dca2}
+#news .x{position:absolute;right:10px;top:10px;z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid #fff6;background:#0b1034aa;color:#fff;font-size:18px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#news .card,#news .pic img{animation:none}}
+</style>
+<div id="news" role="dialog" aria-modal="true" aria-labelledby="newsT">
+ <div class="card">
+  <button class="x" type="button" aria-label="閉じる">×</button>
+  <div class="pic"><span class="rib"><b>NEW</b>最新トピック</span><img src="volunteer/img/hands_clasp.webp" alt=""></div>
+  <div class="bd">
+   <small>THEME 04 · Hand in Hand</small>
+   <h2 id="newsT">聖書を通してみる<br>ボランティアの歴史</h2>
+   <p class="cp">手を取り合う、2000年のつながり</p>
+   <ul><li>善きサマリア人から、赤十字、日本の福祉まで30人</li><li>解説動画「ボランティアは、どのように生まれたのか」</li><li>四つの原則と聖書のことば、音声ツアーつき</li></ul>
+   <div class="bt"><a href="volunteer/">見てみる</a><button type="button" class="later">あとで</button></div>
+  </div>
+ </div>
+</div>
+<script>
+{const ID='volunteer-2026-12',n=document.getElementById('news');let seen=null;try{seen=localStorage.getItem('bd-news')}catch(e){}
+ if(seen!==ID){setTimeout(()=>n.classList.add('on'),1100)}
+ const close=()=>{n.classList.remove('on');try{localStorage.setItem('bd-news',ID)}catch(e){}};
+ n.querySelector('.x').onclick=close;n.querySelector('.later').onclick=close;n.querySelector('.bt a').addEventListener('click',()=>{try{localStorage.setItem('bd-news',ID)}catch(e){}});
+ n.addEventListener('click',e=>{if(e.target===n)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('on'))close()});}
+</script>
 </body>
 </html>

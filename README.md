@@ -13,6 +13,8 @@
 | 偉人で見る聖書 | https://dosgozi-beep.github.io/bible-drive/people/ |
 | 聖書を通してみるボランティアの歴史（特別版） | https://dosgozi-beep.github.io/bible-drive/volunteer/ |
 
+時代の看板：はじまり・Vol.1 旧約聖書・Vol.2 新約聖書・Vol.3 国教化・Vol.4 宗教改革・Vol.5 アメリカ開拓（https://galyea2.github.io/bible-zukan/america/）
+
 ## 聖書を通してみるボランティアの歴史（`volunteer/`）
 
 テーマは「手を取り合う（Hand in Hand）」。
