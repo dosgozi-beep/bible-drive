@@ -7,7 +7,7 @@
 <meta name="description" content="聖書の「となり人」から、病院のはじまり、赤十字、日本の福祉の源流、そして今のボランティアまで。2000年の「手と手のリレー」を30人でたどる図鑑。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="聖書を通してみるボランティアの歴史 | バイブルドライブ">
-<meta property="og:description" content="手と手のリレー。2000年の「となり人」たちを30人でたどる図鑑。">
+<meta property="og:description" content="手を取り合う。2000年の「となり人」たちを30人でたどる図鑑。">
 <meta property="og:url" content="https://dosgozi-beep.github.io/bible-drive/volunteer/">
 <meta property="og:image" content="https://dosgozi-beep.github.io/bible-drive/volunteer/img/kv.webp">
 <meta name="twitter:card" content="summary_large_image">
@@ -394,7 +394,7 @@ body.touring .totop{display:none}
  <a class="back" href="../" aria-label="バイブルドライブのトップへ"><b>Bible Drive</b><span>特別版</span></a>
  <span class="ttl">聖書を通してみるボランティアの歴史</span>
  <nav>
-  <a href="#intro">起源</a><a href="#principles">四つの原則</a><a class="rl" href="#relay">リレー</a><a href="#history">年表</a><a href="#film">解説動画</a><a class="navtour" href="#tour" data-tour>音声ツアー</a><a class="you" href="#you">あなたの番</a>
+  <a href="#intro">起源</a><a href="#principles">四つの原則</a><a class="rl" href="#relay">30人の物語</a><a href="#history">年表</a><a href="#film">解説動画</a><a class="navtour" href="#tour" data-tour>音声ツアー</a><a class="you" href="#you">あなたの番</a>
  </nav>
 </header>
 <main>
@@ -404,9 +404,9 @@ body.touring .totop{display:none}
   <h1><span><span class="r">聖書</span>を通してみる</span><span>ボランティアの歴史</span></h1>
   <div class="sub"><img class="subic" src="img/hands_clasp.webp" alt="" width="520" height="409">手を取り合う<span class="en">Hand in Hand ― 2000 years of open hands</span></div>
   <p class="lead"><span class="nb">落ち穂を残した畑の持ち主から、</span><span class="nb">戦場の看護師、</span><span class="nb">明治の孤児院、</span><span class="nb">そして今のボランティアまで。</span><br><span class="nb">2000年のあいだ、</span><span class="nb">だれかの手を取った人たちの</span><span class="nb">手と手のつながりです。</span></p>
-  <div class="btns"><button class="tourbtn" data-tour type="button"><span class="st"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="bd"><b>音声ツアーで聞く（約7分）</b><small>Audio Tour · 案内人と手のリレーをたどる</small></span></button>
+  <div class="btns"><button class="tourbtn" data-tour type="button"><span class="st"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="bd"><b>音声ツアーで聞く（約7分）</b><small>Audio Tour · 案内人といっしょに30人をめぐる</small></span></button>
   <a class="go film" href="#film">▶ 解説動画（3分44秒）</a>
-  <a class="go" href="#relay">リレーをたどる<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
+  <a class="go" href="#relay">30人の物語を見る<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
  </div>
  <div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="sc" d="M60,60 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs><text><textPath href="#sc">HAND IN HAND · THIRTY LIVES · TWO THOUSAND YEARS ·</textPath></text></svg><img src="img/hands_circle.webp" alt="" width="560" height="557"></div>
  <a class="cue" href="#intro" aria-label="下へスクロール">SCROLL<i></i></a>
@@ -623,7 +623,7 @@ function tourGo(j){var tg=TOUR[j][0],act=TOUR[j][1],el=null,hl=null,nm='聖書�
    if(Math.abs(yy-scrollY)>8)window.scrollTo({top:Math.max(0,yy),behavior:RM?'auto':'smooth'})};sc();[900,1900].forEach(function(ms){setTimeout(function(){if(TR.i===j)sc()},ms)})}
  var bar=document.getElementById('tourbar');if(bar){bar.querySelector('.tt b').textContent=nm;bar.querySelector('.stub b').textContent=(j<9?'0':'')+(j+1)}}
 function tourStart(){tourStop();if(pm.classList.contains('on')){history.replaceState(null,'',location.pathname);closeP()}document.body.classList.add('touring');var bar=document.createElement('div');bar.id='tourbar';bar.setAttribute('role','region');bar.setAttribute('aria-label','音声ツアー');
- bar.innerHTML='<div class="stub"><small>STATION</small><b>01</b><small>of '+TOUR.length+'</small></div><div class="main"><button class="tp" aria-label="一時停止">'+ICP+'</button><div class="tt"><small>AUDIO TOUR · 手と手のリレー</small><b>聖書を通してみるボランティアの歴史</b><div class="tb"><i></i><em></em></div></div><button class="sp" aria-label="話す速さ">×1.0</button><button class="tx" aria-label="ツアーを終える">×</button></div>';document.body.appendChild(bar);
+ bar.innerHTML='<div class="stub"><small>STATION</small><b>01</b><small>of '+TOUR.length+'</small></div><div class="main"><button class="tp" aria-label="一時停止">'+ICP+'</button><div class="tt"><small>AUDIO TOUR · 手を取り合う</small><b>聖書を通してみるボランティアの歴史</b><div class="tb"><i></i><em></em></div></div><button class="sp" aria-label="話す速さ">×1.0</button><button class="tx" aria-label="ツアーを終える">×</button></div>';document.body.appendChild(bar);
  var a=TR.pre||new Audio();TR.pre=null;a.preload='auto';TR.a=a;TR.user=1;(TR.mk?Promise.resolve(TR.mk):fetch('media/voice_tour.json'+MV).then(function(r){return r.json()})).then(function(m){TR.marks=TR.mk=m});
  var tp=bar.querySelector('.tp'),bi=bar.querySelector('.tb i'),be=bar.querySelector('.tb em'),spb=bar.querySelector('.sp'),SPS=[1,1.25,1.5,.75],rate=1;
  try{rate=+localStorage.getItem('vl-rate')||1}catch(e){}if(SPS.indexOf(rate)<0)rate=1;
