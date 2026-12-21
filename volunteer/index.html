@@ -470,7 +470,7 @@ body.touring .totop{display:none}
 <section class="blk" id="movies">
  <div class="sh rv"><span class="en">Movies</span><h2>動画で見る</h2><div class="stitch"></div></div>
  <div class="mv">
-  <figure class="rv"><video controls preload="none" playsinline poster="media/pv_poster.jpg" src="media/pv.mp4"></video><figcaption><b>PV　手を取り合った2000年</b><span>約1分40秒 ・ ナレーション：VOICEVOX 青山龍星</span></figcaption></figure>
+  <figure class="rv"><video controls preload="none" playsinline poster="media/pv_poster.jpg?v=2" src="media/pv.mp4?v=2"></video><figcaption><b>PV　手を取り合った2000年</b><span>約1分40秒 ・ ナレーション：VOICEVOX 青山龍星</span></figcaption></figure>
   <figure class="rv"><video controls preload="none" playsinline poster="media/origin_poster.jpg" src="media/origin.mp4"></video><figcaption><b>解説　ボランティアは、どのように生まれたのか</b><span>約3分40秒 ・ ことば、考え方、出来事から</span></figcaption></figure>
  </div>
 </section>
@@ -586,7 +586,7 @@ document.getElementById('take').onclick=function(){var you=document.getElementBy
    var g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*5);g.addColorStop(0,'rgba(255,240,190,'+(.9*al)+')');g.addColorStop(.35,'rgba(255,190,90,'+(.45*al)+')');g.addColorStop(1,'rgba(255,150,60,0)');cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r*5,0,7);cx.fill()}}
  f()})();
 /* ── 音声ツアー ── */
-var TR=window.TR={a:null,marks:null,i:-1},TOUR=window.TOUR||[],MV='?v=3';
+var TR=window.TR={a:null,marks:null,i:-1},TOUR=window.TOUR||[],MV='?v=4';
 var ICP='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',ICL='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
 document.addEventListener('click',function(e){var c=e.target.closest('[data-tour]');if(!c)return;e.preventDefault();tourStart()});
 function tourClear(){document.querySelectorAll('.tourhl').forEach(function(r){r.classList.remove('tourhl')})}
